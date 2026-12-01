@@ -1,0 +1,4 @@
+Tmin_ps 1319.6
+fmax_GHz 0.7578
+duty 0.5
+vectors 512

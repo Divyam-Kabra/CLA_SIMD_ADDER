@@ -1,0 +1,46 @@
+cla_block_tb
+.include "../../models/TSMC_180nm.txt"
+
+.param vdd=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={2*width_N}
+.global vdd gnd
+
+Vdd vdd gnd dc 1.8
+Vclk clk gnd pulse(0 1.8 5n 10p 10p 10n 20n)
+
+Vg0 g0 gnd pulse(0 1.8 2n 10p 10p 20n 40n)
+Vp0 p0 gnd pulse(0 1.8 2n 10p 10p 40n 80n)
+Vc0 c0 gnd pulse(0 1.8 15n 10p 10p 40n 80n)
+
+MP_clklb clkb clk vdd vdd CMOSP W={20*LAMBDA} L={2*LAMBDA}
+MN_clklb clkb clk gnd gnd CMOSN W={10*LAMBDA} L={2*LAMBDA}
+
+.subckt inv out in width_N={width_N} width_P={width_P}
+    MP out in vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    MN out in gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends inv
+
+.subckt domino_or_and out a b c clk clk_b
+    MP_pre dyn_out clk_b vdd vdd CMOSP W={20*LAMBDA} L={2*LAMBDA}
+    MN_foot eval_node clk_b gnd gnd CMOSN W={20*LAMBDA} L={2*LAMBDA}
+    MN_a dyn_out a eval_node gnd CMOSN W={10*LAMBDA} L={2*LAMBDA}
+    MN_b node_bc b eval_node gnd CMOSN W={10*LAMBDA} L={2*LAMBDA}
+    MN_c dyn_out c node_bc gnd CMOSN W={10*LAMBDA} L={2*LAMBDA}
+    x_inv out dyn_out inv width_N={10*LAMBDA} width_P={20*LAMBDA}
+.ends domino_or_and
+
+x_c1 c1 g0 p0 c0 clk clkb domino_or_and
+
+.tran 1ps 100ns
+
+.control
+set hcopypscolor = 1
+set color0 = white
+set color1 = black
+run
+plot clk+8 p0+6 g0+4 c0+2 c1
+hardcopy results/cla/cla_block_sim.ps clk+8 p0+6 g0+4 c0+2 c1
+.endc
+.end

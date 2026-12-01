@@ -1,0 +1,13 @@
+*.raw
+*.vcd
+*.out
+*.log
+!results/*.log
+b3v32check.log
+fpga/*_fpga/
+fpga/reports*/
+*.jou
+*.str
+.Xil/
+*Zone.Identifier
+.DS_Store

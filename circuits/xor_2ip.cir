@@ -1,0 +1,52 @@
+xor_2ip
+.include "../models/TSMC_180nm.txt"
+
+.param VDD=1.8
+.param LAMBDA=0.09u
+.param WN={20*LAMBDA}
+.param WP={2*WN}
+
+.global vdd
+VDD vdd 0 DC 1.8
+
+VA a 0 PULSE(1.8 0 10ns 10ps 10ps 20ns 40ns)
+VB b 0 PULSE(1.8 0 10ns 10ps 10ps 40ns 80ns)
+
+.subckt inv out in
+MP out in vdd vdd CMOSP W={WP} L={2*LAMBDA}
+MN out in 0 0 CMOSN W={WN} L={2*LAMBDA}
+.ends inv
+
+.subckt xor_2ip out a b
+
+XINV1 an a inv
+XINV2 bn b inv
+
+MP1 n1 a vdd vdd CMOSP W={2*WP} L={2*LAMBDA}
+MP2 out bn n1 vdd CMOSP W={2*WP} L={2*LAMBDA}
+
+MP3 n2 an vdd vdd CMOSP W={2*WP} L={2*LAMBDA}
+MP4 out b n2 vdd CMOSP W={2*WP} L={2*LAMBDA}
+
+MN1 out a n3 0 CMOSN W={2*WN} L={2*LAMBDA}
+MN2 n3 b 0 0 CMOSN W={2*WN} L={2*LAMBDA}
+
+MN3 out an n4 0 CMOSN W={2*WN} L={2*LAMBDA}
+MN4 n4 bn 0 0 CMOSN W={2*WN} L={2*LAMBDA}
+
+.ends xor_2ip
+
+X1 out a b xor_2ip
+
+CLOAD out 0 10f
+
+.tran 1ps 200ns
+
+.control
+run
+
+plot v(a)+4 v(b)+2 v(out)
+
+.endc
+
+.end

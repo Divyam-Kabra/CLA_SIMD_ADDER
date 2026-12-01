@@ -1,0 +1,71 @@
+===== Part II (post-layout)  Mon Nov  9 13:53:17 UTC 2026
+--- Q2 gating cell
+CGATE post: c4_to_cin1_tpLH = 8.88823E-11 s  c4_to_cin1_tpHL = 1.0299E-10 s  tpd = 1.0299E-10 s ; max_cin1_in_mode1 = 0.0083178 V ; mode_to_cin1_tpHL = 1.4433E-10 s  mode_to_cin1_tpLH = 1.39009E-10 s
+--- common clock period for delay/power/verification: T = 2092.1 ps (0.4780 GHz)
+--- functional verification at T
+simd8_func: RESULT 0 wrong out of 92  (T = 2.0921E-09 s)
+base8_func: RESULT 0 wrong out of 77  (T = 2.0921E-09 s)
+--- Q3/Q4a delay (A=FF B=00, Cin0 toggling)
+tphl_s0             =  1.738060e-10 targ=  1.081289e-08 trig=  1.063909e-08
+tplh_s0             =  1.386104e-10 targ=  1.298889e-08 trig=  1.285028e-08
+tphl_s1             =  3.674880e-10 targ=  1.188404e-08 trig=  1.151655e-08
+tplh_s1             =  4.373202e-10 targ=  1.299992e-08 trig=  1.256260e-08
+tphl_s2             =  3.603723e-10 targ=  1.187692e-08 trig=  1.151655e-08
+tplh_s2             =  4.330370e-10 targ=  1.299564e-08 trig=  1.256260e-08
+tphl_s3             =  3.589093e-10 targ=  1.187546e-08 trig=  1.151655e-08
+tplh_s3             =  4.309191e-10 targ=  1.299352e-08 trig=  1.256260e-08
+tphl_s4             =  6.035197e-10 targ=  1.212007e-08 trig=  1.151655e-08
+tplh_s4             =  6.800385e-10 targ=  1.324264e-08 trig=  1.256260e-08
+tphl_s5             =  7.116257e-10 targ=  1.222818e-08 trig=  1.151655e-08
+tplh_s5             =  4.280439e-10 targ=  1.299064e-08 trig=  1.256260e-08
+tphl_s6             =  7.090162e-10 targ=  1.222557e-08 trig=  1.151655e-08
+tplh_s6             =  4.230425e-10 targ=  1.298564e-08 trig=  1.256260e-08
+tphl_s7             =  7.083614e-10 targ=  1.222491e-08 trig=  1.151655e-08
+tplh_s7             =  4.212066e-10 targ=  1.298381e-08 trig=  1.256260e-08
+tplh_c4             =  2.261114e-10 targ=  1.174266e-08 trig=  1.151655e-08
+tphl_c4             =  3.255417e-10 targ=  1.288814e-08 trig=  1.256260e-08
+tplh_cin1           =  4.214882e-10 targ=  1.193804e-08 trig=  1.151655e-08
+tphl_cin1           =  5.448809e-10 targ=  1.310748e-08 trig=  1.256260e-08
+tplh_c8             =  5.539555e-10 targ=  1.207051e-08 trig=  1.151655e-08
+tphl_c8             =  2.877488e-10 targ=  1.285035e-08 trig=  1.256260e-08
+DELAY simd_m0_post: tpd(s7) = 7.08361E-10 s   (tpHL 7.08361E-10 / tpLH 4.21207E-10)
+DELAY simd_m0_post: tpd_max over measured outputs = 7.11626E-10 s
+tphl_s0             =  1.738060e-10 targ=  1.081289e-08 trig=  1.063909e-08
+tplh_s0             =  1.386014e-10 targ=  1.298888e-08 trig=  1.285028e-08
+tphl_s1             =  3.674738e-10 targ=  1.188402e-08 trig=  1.151655e-08
+tplh_s1             =  4.373201e-10 targ=  1.299992e-08 trig=  1.256260e-08
+tphl_s2             =  3.603604e-10 targ=  1.187691e-08 trig=  1.151655e-08
+tplh_s2             =  4.330368e-10 targ=  1.299564e-08 trig=  1.256260e-08
+tphl_s3             =  3.588973e-10 targ=  1.187545e-08 trig=  1.151655e-08
+tplh_s3             =  4.309447e-10 targ=  1.299354e-08 trig=  1.256260e-08
+tplh_c4             =  2.255684e-10 targ=  1.174212e-08 trig=  1.151655e-08
+tphl_c4             =  3.255641e-10 targ=  1.288816e-08 trig=  1.256260e-08
+ISOLATION (mode 1): cin1 max = 0.0413758 V, c8 max = 0.0477405 V, s7 min during eval = 1.70661 V
+DELAY simd_m1_post: tpd(s3) = 4.30945E-10 s   (tpHL 3.58897E-10 / tpLH 4.30945E-10)
+DELAY simd_m1_post: tpd_max over measured outputs = 4.3732E-10 s
+tphl_s0             =  1.735785e-10 targ=  1.081191e-08 trig=  1.063833e-08
+tplh_s0             =  1.386596e-10 targ=  1.298867e-08 trig=  1.285002e-08
+tphl_s1             =  3.674741e-10 targ=  1.188402e-08 trig=  1.151655e-08
+tplh_s1             =  4.373480e-10 targ=  1.299995e-08 trig=  1.256260e-08
+tphl_s2             =  3.603631e-10 targ=  1.187691e-08 trig=  1.151655e-08
+tplh_s2             =  4.330627e-10 targ=  1.299566e-08 trig=  1.256260e-08
+tphl_s3             =  3.589941e-10 targ=  1.187554e-08 trig=  1.151655e-08
+tplh_s3             =  4.305627e-10 targ=  1.299316e-08 trig=  1.256260e-08
+tphl_s4             =  4.464654e-10 targ=  1.196302e-08 trig=  1.151655e-08
+tplh_s4             =  5.724546e-10 targ=  1.313505e-08 trig=  1.256260e-08
+tphl_s5             =  5.526352e-10 targ=  1.206919e-08 trig=  1.151655e-08
+tplh_s5             =  4.264436e-10 targ=  1.298904e-08 trig=  1.256260e-08
+tphl_s6             =  5.528502e-10 targ=  1.206940e-08 trig=  1.151655e-08
+tplh_s6             =  4.240946e-10 targ=  1.298669e-08 trig=  1.256260e-08
+tphl_s7             =  5.527608e-10 targ=  1.206931e-08 trig=  1.151655e-08
+tplh_s7             =  4.230763e-10 targ=  1.298568e-08 trig=  1.256260e-08
+tplh_c4             =  2.711677e-10 targ=  1.178772e-08 trig=  1.151655e-08
+tphl_c4             =  4.146761e-10 targ=  1.297728e-08 trig=  1.256260e-08
+tplh_c8             =  3.986728e-10 targ=  1.191522e-08 trig=  1.151655e-08
+tphl_c8             =  2.887635e-10 targ=  1.285136e-08 trig=  1.256260e-08
+DELAY base_post: tpd(s7) = 5.52761E-10 s   (tpHL 5.52761E-10 / tpLH 4.23076E-10)
+DELAY base_post: tpd_max over measured outputs = 5.72455E-10 s
+--- Q4b power (10 cycles, same vectors, same T)
+POWER simd_m0_post: T = 2.0921E-09 s  Pavg = 0.00254012 W  Pclk = 0.000163636 W  Ipeak = 0.0370343 A  Ppeak = 0.0666617 W  E/cycle = 5.31418E-12 J
+POWER simd_m1_post: T = 2.0921E-09 s  Pavg = 0.00183424 W  Pclk = 0.000145273 W  Ipeak = 0.035001 A  Ppeak = 0.0630019 W  E/cycle = 3.83742E-12 J
+POWER base_post: T = 2.0921E-09 s  Pavg = 0.00251101 W  Pclk = 0.00016336 W  Ipeak = 0.0370705 A  Ppeak = 0.0667269 W  E/cycle = 5.25327E-12 J

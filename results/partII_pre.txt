@@ -1,0 +1,17 @@
+================ PART II SUMMARY (pre-layout) ================
+Clock period T = 1351.9 ps  (f = 0.7397 GHz), same for all three circuits
+
+Q3  tpd (Cin0 -> S7 path, handout vector)   SIMD mode0 :   460.53 ps
+    tpd_max (S0..S3; S4..S7 isolated)       SIMD mode1 :   289.82 ps
+    tpd_max over S0..S7,C4,C8               SIMD mode0 :   460.53 ps   baseline:   383.55 ps
+
+Q4a tpd baseline (S7) = 364.16 ps   tpd SIMD mode0 (S7) = 460.53 ps
+    Delay penalty = 96.37 ps  = 26.47 %
+
+Q4b Pavg baseline = 2.4945 mW   SIMD mode0 = 2.5181 mW   SIMD mode1 = 1.8604 mW
+    Power penalty (mode0 vs baseline) = 0.95 %   (mode1 vs baseline = -25.42 %)
+
+Q4c EDP = Pavg x tpd^2  (1 fJ.ps = 1e-27 J.s)
+    baseline   : 3.3080e+05 fJ.ps
+    SIMD mode0 : 5.3407e+05 fJ.ps   (+61.45 % vs baseline)
+    SIMD mode1 : 1.5627e+05 fJ.ps   (-52.76 % vs baseline; tpd = mode-1 tpd_max)

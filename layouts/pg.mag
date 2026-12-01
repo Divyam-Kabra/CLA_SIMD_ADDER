@@ -1,0 +1,54 @@
+magic
+tech scmos
+timestamp 1793816409
+<< checkpaint >>
+rect -70 -67 226 222
+<< metal1 >>
+rect 0 112 156 120
+rect 0 0 156 8
+<< metal2 >>
+rect 3 53 8 132
+rect 14 53 19 141
+rect 43 53 48 150
+rect 53 57 58 132
+rect 64 59 69 141
+rect 93 53 98 150
+rect 103 73 108 132
+rect 119 73 124 132
+rect 144 60 149 141
+<< m3contact >>
+rect 43 150 48 155
+rect 14 141 19 146
+rect 3 132 8 137
+rect 93 150 98 155
+rect 64 141 69 146
+rect 53 132 58 137
+rect 144 141 149 146
+rect 103 132 108 137
+rect 119 132 124 137
+<< metal3 >>
+rect 19 141 64 146
+rect 69 141 144 146
+rect 8 132 53 137
+rect 58 132 103 137
+use xor2  P
+timestamp 1793816409
+transform 1 0 100 0 1 0
+box -3 0 59 124
+use or2  T
+timestamp 1793816409
+transform 1 0 50 0 1 0
+box -3 0 53 124
+use and2  G
+timestamp 1793816409
+transform 1 0 0 0 1 0
+box -3 0 53 124
+<< labels >>
+rlabel m3contact 5 134 5 134 0 a
+rlabel m3contact 16 143 16 143 0 b
+rlabel m3contact 45 152 45 152 0 g
+rlabel m3contact 95 152 95 152 0 t
+rlabel m3contact 121 134 121 134 0 p
+rlabel metal1 2 4 2 4 0 gnd
+rlabel metal1 2 116 2 116 0 vdd
+<< end >>

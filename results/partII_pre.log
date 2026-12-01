@@ -1,0 +1,96 @@
+===== Part II (pre-layout)  Mon Nov  9 13:02:00 UTC 2026
+--- Q2 gating cell
+CGATE pre: c4_to_cin1_tpLH = 5.58721E-11 s  c4_to_cin1_tpHL = 6.16533E-11 s  tpd = 6.16533E-11 s ; max_cin1_in_mode1 = 0.0199726 V ; mode_to_cin1_tpHL = 1.06877E-10 s  mode_to_cin1_tpLH = 9.36771E-11 s
+--- fmax search (functional self-check decks)
+== fmax search on simd8_func_pre: [900, 2500] ps, 8 steps
+T=2500ps : 0 wrong
+T=1700.0ps : 0 wrong
+T=1300.0ps : 4 wrong
+T=1500.0ps : 0 wrong
+T=1400.0ps : 0 wrong
+T=1350.0ps : 0 wrong
+T=1325.0ps : 0 wrong
+T=1312.5ps : 0 wrong
+T=1306.2ps : 3 wrong
+FMAX simd8_func_pre: smallest passing T = 1312.5 ps (f = 0.7619 GHz); first failing T = 1306.2 ps (3 wrong)
+FMAX simd8_func_pre: use T = 1351.9 ps (3% margin) -> f = 0.7397 GHz
+== fmax search on base8_func_pre: [900, 2500] ps, 8 steps
+T=2500ps : 0 wrong
+T=1700.0ps : 0 wrong
+T=1300.0ps : 0 wrong
+T=1100.0ps : 4 wrong
+T=1200.0ps : 0 wrong
+T=1150.0ps : 0 wrong
+T=1125.0ps : 0 wrong
+T=1112.5ps : 0 wrong
+T=1106.2ps : 1 wrong
+FMAX base8_func_pre: smallest passing T = 1112.5 ps (f = 0.8989 GHz); first failing T = 1106.2 ps (1 wrong)
+FMAX base8_func_pre: use T = 1145.9 ps (3% margin) -> f = 0.8727 GHz
+--- common clock period for delay/power/verification: T = 1351.9 ps (0.7397 GHz)
+--- functional verification at T
+simd8_func: RESULT 0 wrong out of 92  (T = 1.3519E-09 s)
+base8_func: RESULT 0 wrong out of 77  (T = 1.3519E-09 s)
+--- Q3/Q4a delay (A=FF B=00, Cin0 toggling)
+tphl_s0             =  1.028176e-10 targ=  6.972233e-09 trig=  6.869415e-09
+tplh_s0             =  8.869401e-11 targ=  8.409391e-09 trig=  8.320697e-09
+tphl_s1             =  2.363839e-10 targ=  7.681834e-09 trig=  7.445450e-09
+tplh_s1             =  2.897901e-10 targ=  8.411190e-09 trig=  8.121400e-09
+tphl_s2             =  2.361424e-10 targ=  7.681592e-09 trig=  7.445450e-09
+tplh_s2             =  2.897093e-10 targ=  8.411109e-09 trig=  8.121400e-09
+tphl_s3             =  2.366134e-10 targ=  7.682063e-09 trig=  7.445450e-09
+tplh_s3             =  2.898234e-10 targ=  8.411223e-09 trig=  8.121400e-09
+tphl_s4             =  3.922678e-10 targ=  7.837718e-09 trig=  7.445450e-09
+tplh_s4             =  4.404064e-10 targ=  8.561806e-09 trig=  8.121400e-09
+tphl_s5             =  4.604694e-10 targ=  7.905919e-09 trig=  7.445450e-09
+tplh_s5             =  2.885526e-10 targ=  8.409953e-09 trig=  8.121400e-09
+tphl_s6             =  4.604183e-10 targ=  7.905868e-09 trig=  7.445450e-09
+tplh_s6             =  2.885088e-10 targ=  8.409909e-09 trig=  8.121400e-09
+tphl_s7             =  4.605330e-10 targ=  7.905983e-09 trig=  7.445450e-09
+tplh_s7             =  2.884891e-10 targ=  8.409889e-09 trig=  8.121400e-09
+tplh_c4             =  1.560799e-10 targ=  7.601530e-09 trig=  7.445450e-09
+tphl_c4             =  2.225893e-10 targ=  8.343989e-09 trig=  8.121400e-09
+tplh_cin1           =  2.837451e-10 targ=  7.729195e-09 trig=  7.445450e-09
+tphl_cin1           =  3.506670e-10 targ=  8.472067e-09 trig=  8.121400e-09
+tplh_c8             =  3.694779e-10 targ=  7.814928e-09 trig=  7.445450e-09
+tphl_c8             =  2.021225e-10 targ=  8.323523e-09 trig=  8.121400e-09
+DELAY simd_m0_pre: tpd(s7) = 4.60533E-10 s   (tpHL 4.60533E-10 / tpLH 2.88489E-10)
+DELAY simd_m0_pre: tpd_max over measured outputs = 4.60533E-10 s
+tphl_s0             =  1.028145e-10 targ=  6.972232e-09 trig=  6.869417e-09
+tplh_s0             =  8.869639e-11 targ=  8.409389e-09 trig=  8.320692e-09
+tphl_s1             =  2.363842e-10 targ=  7.681834e-09 trig=  7.445450e-09
+tplh_s1             =  2.897902e-10 targ=  8.411190e-09 trig=  8.121400e-09
+tphl_s2             =  2.361427e-10 targ=  7.681593e-09 trig=  7.445450e-09
+tplh_s2             =  2.897093e-10 targ=  8.411109e-09 trig=  8.121400e-09
+tphl_s3             =  2.366138e-10 targ=  7.682064e-09 trig=  7.445450e-09
+tplh_s3             =  2.898233e-10 targ=  8.411223e-09 trig=  8.121400e-09
+tplh_c4             =  1.546022e-10 targ=  7.600052e-09 trig=  7.445450e-09
+tphl_c4             =  2.175397e-10 targ=  8.338940e-09 trig=  8.121400e-09
+ISOLATION (mode 1): cin1 max = 0.0451408 V, c8 max = 0.0704359 V, s7 min during eval = 1.68455 V
+DELAY simd_m1_pre: tpd(s3) = 2.89823E-10 s   (tpHL 2.36614E-10 / tpLH 2.89823E-10)
+DELAY simd_m1_pre: tpd_max over measured outputs = 2.89823E-10 s
+tphl_s0             =  1.028190e-10 targ=  6.972232e-09 trig=  6.869414e-09
+tplh_s0             =  8.869870e-11 targ=  8.409416e-09 trig=  8.320717e-09
+tphl_s1             =  2.363804e-10 targ=  7.681830e-09 trig=  7.445450e-09
+tplh_s1             =  2.898119e-10 targ=  8.411212e-09 trig=  8.121400e-09
+tphl_s2             =  2.361390e-10 targ=  7.681589e-09 trig=  7.445450e-09
+tplh_s2             =  2.897308e-10 targ=  8.411131e-09 trig=  8.121400e-09
+tphl_s3             =  2.366093e-10 targ=  7.682059e-09 trig=  7.445450e-09
+tplh_s3             =  2.898451e-10 targ=  8.411245e-09 trig=  8.121400e-09
+tphl_s4             =  2.897631e-10 targ=  7.735213e-09 trig=  7.445450e-09
+tplh_s4             =  3.835495e-10 targ=  8.504949e-09 trig=  8.121400e-09
+tphl_s5             =  3.640649e-10 targ=  7.809515e-09 trig=  7.445450e-09
+tplh_s5             =  2.894301e-10 targ=  8.410830e-09 trig=  8.121400e-09
+tphl_s6             =  3.639543e-10 targ=  7.809404e-09 trig=  7.445450e-09
+tplh_s6             =  2.893837e-10 targ=  8.410784e-09 trig=  8.121400e-09
+tphl_s7             =  3.641582e-10 targ=  7.809608e-09 trig=  7.445450e-09
+tplh_s7             =  2.893721e-10 targ=  8.410772e-09 trig=  8.121400e-09
+tplh_c4             =  1.888562e-10 targ=  7.634306e-09 trig=  7.445450e-09
+tphl_c4             =  2.845924e-10 targ=  8.405992e-09 trig=  8.121400e-09
+tplh_c8             =  2.733471e-10 targ=  7.718797e-09 trig=  7.445450e-09
+tphl_c8             =  2.028520e-10 targ=  8.324252e-09 trig=  8.121400e-09
+DELAY base_pre: tpd(s7) = 3.64158E-10 s   (tpHL 3.64158E-10 / tpLH 2.89372E-10)
+DELAY base_pre: tpd_max over measured outputs = 3.83549E-10 s
+--- Q4b power (10 cycles, same vectors, same T)
+POWER simd_m0_pre: T = 1.3519E-09 s  Pavg = 0.00251812 W  Pclk = 0.000311385 W  Ipeak = 0.0287139 A  Ppeak = 0.0516849 W  E/cycle = 3.40425E-12 J
+POWER simd_m1_pre: T = 1.3519E-09 s  Pavg = 0.00186039 W  Pclk = 0.000290171 W  Ipeak = 0.0270005 A  Ppeak = 0.0486009 W  E/cycle = 2.51507E-12 J
+POWER base_pre: T = 1.3519E-09 s  Pavg = 0.00249454 W  Pclk = 0.000307625 W  Ipeak = 0.0283958 A  Ppeak = 0.0511125 W  E/cycle = 3.37237E-12 J

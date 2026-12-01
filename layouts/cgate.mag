@@ -1,0 +1,40 @@
+magic
+tech scmos
+timestamp 1794226407
+<< checkpaint >>
+rect -44 204 95 213
+rect -64 191 135 204
+rect -70 -67 140 191
+<< metal1 >>
+rect 0 112 70 120
+rect 0 0 70 8
+<< metal2 >>
+rect 3 57 8 132
+rect 13 53 18 132
+rect 23 53 28 141
+rect 34 53 39 132
+rect 63 53 68 132
+<< m3contact >>
+rect 23 141 28 146
+rect 3 132 8 137
+rect 13 132 18 137
+rect 34 132 39 137
+rect 63 132 68 137
+<< metal3 >>
+rect 18 132 34 137
+use and2  GA
+timestamp 1793816409
+transform 1 0 20 0 1 0
+box -3 0 53 124
+use inv  GI
+timestamp 1793816409
+transform 1 0 0 0 1 0
+box -3 0 23 124
+<< labels >>
+rlabel m3contact 5 134 5 134 0 mode
+rlabel m3contact 15 134 15 134 0 modeb
+rlabel m3contact 25 143 25 143 0 c4
+rlabel m3contact 65 134 65 134 0 cin1
+rlabel metal1 2 4 2 4 0 gnd
+rlabel metal1 2 116 2 116 0 vdd
+<< end >>

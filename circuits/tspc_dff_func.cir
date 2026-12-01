@@ -1,0 +1,55 @@
+tspc_dff_func
+.include "models/TSMC_180nm.txt"
+
+.param ldiff=0.45u
+.param wn=0.9u wp=1.8u
+
+.subckt nfet d g s b w=0.9u
+M1 d g s b CMOSN W={w} L=0.18u AD={w*ldiff} AS={w*ldiff} PD={2*(w+ldiff)} PS={2*(w+ldiff)}
+.ends
+.subckt pfet d g s b w=1.8u
+M1 d g s b CMOSP W={w} L=0.18u AD={w*ldiff} AS={w*ldiff} PD={2*(w+ldiff)} PS={2*(w+ldiff)}
+.ends
+
+.subckt inv in out vdd gnd
+Xp out in vdd vdd pfet w=1.8u
+Xn out in gnd gnd nfet w=0.9u
+.ends
+
+.subckt tspc_dff d clk q vdd gnd
+Xp1 a  d   vdd vdd pfet w={2*wp}
+Xp2 x  clk a   vdd pfet w={2*wp}
+Xn1 x  d   gnd gnd nfet w={wn}
+Xp3 y  clk vdd vdd pfet w={wp}
+Xn2 y  x   m   gnd nfet w={2*wn}
+Xn3 m  clk gnd gnd nfet w={2*wn}
+Xp4 qb y   vdd vdd pfet w={wp}
+Xn4 qb clk k   gnd nfet w={2*wn}
+Xn5 k  y   gnd gnd nfet w={2*wn}
+Xp5 q  qb  vdd vdd pfet w={wp}
+Xn6 q  qb  gnd gnd nfet w={wn}
+.ends
+
+Vdd  vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 1n 50p 50p 0.95n 2n)
+Vd   d   0 PWL(0 0 0.4n 0 0.45n 1.8 1.5n 1.8 1.55n 0 3.5n 0 3.55n 1.8 6.2n 1.8 6.25n 0)
+Xdff d clk q vdd 0 tspc_dff
+Xload q ql vdd 0 inv
+
+.ic v(xdff.qb)=1.8
+
+.control
+tran 5p 9n
+meas tran tcq_lh trig v(clk) val=0.9 rise=1 targ v(q) val=0.9 rise=1
+meas tran tcq_hl trig v(clk) val=0.9 rise=2 targ v(q) val=0.9 fall=1
+meas tran q_2p0n find v(q) at=2.0n
+meas tran q_3p4n find v(q) at=3.4n
+meas tran q_4p5n find v(q) at=4.5n
+meas tran q_5p5n find v(q) at=5.5n
+meas tran q_6p9n find v(q) at=6.9n
+meas tran q_8p0n find v(q) at=8.0n
+plot v(clk) v(d)+2 v(q)+4
+plot v(xdff.x) v(xdff.y)+2 v(xdff.qb)+4
+wrdata results/tspc_func.csv v(clk) v(d) v(q)
+.endc
+.end

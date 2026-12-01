@@ -1,0 +1,119 @@
+\newcommand{\claCircuitDiagram}{%
+\begin{tikzpicture}[font=\scriptsize, >=Stealth,
+  blk/.style={draw, rounded corners=1pt, minimum height=7mm, minimum width=17mm, align=center},
+  pg/.style={blk, fill=blue!8, minimum width=14mm}, st/.style={blk, fill=gray!12},
+  dom/.style={blk, fill=orange!15}, xr/.style={blk, fill=violet!10, minimum width=12mm},
+  c0/.style={->, red!70!black}]
+  \foreach \i/\y in {0/0,1/-1.1,2/-2.2,3/-3.3}
+    \node[pg] (pg\i) at (0,\y) {P/G$_\i$\\$g_\i,t_\i,p_\i$};
+  \foreach \i in {0,...,3}
+    \node[anchor=east] at (pg\i.west) {$A_\i,B_\i\;$};
+  \node[st, minimum height=30mm, minimum width=17mm] (st) at (2.3,-1.65)
+     {static AND2\\[3pt]$T_{1:0}=t_1t_0$\\$T_{3:2}=t_3t_2$\\$T_{2:0}=t_2T_{1:0}$\\$T_{3:0}=T_{3:2}T_{1:0}$};
+  \draw[->] (pg0.east) -- (pg0.east -| st.west);
+  \draw[->] (pg1.east) -- (pg1.east -| st.west);
+  \draw[->] (pg2.east) -- (pg2.east -| st.west);
+  \draw[->] (pg3.east) -- (pg3.east -| st.west);
+  \node[dom] (c1)  at (4.6, 0)    {L1: $C_1$\\$g_0+t_0C_0$};
+  \node[dom] (g10) at (4.6,-1.1)  {L1: $G_{1:0}$\\$g_1+t_1g_0$};
+  \node[dom] (g32) at (4.6,-3.3)  {L1: $G_{3:2}$\\$g_3+t_3g_2$};
+  \node[dom] (c2)  at (6.9,-1.1)  {L2: $C_2$\\$G_{1:0}+T_{1:0}C_0$};
+  \node[dom] (g20) at (6.9,-2.2)  {L2: $G_{2:0}$\\$g_2+t_2G_{1:0}$};
+  \node[dom] (g30) at (6.9,-3.3)  {L2: $G_{3:0}$\\$G_{3:2}+T_{3:2}G_{1:0}$};
+  \node[dom] (c3)  at (9.2,-2.2)  {L3: $C_3$\\$G_{2:0}+T_{2:0}C_0$};
+  \node[dom] (c4)  at (9.2,-3.3)  {L3: $C_4$\\$G_{3:0}+T_{3:0}C_0$};
+  \node[xr] (s0) at (11.3, 1.1)  {$S_0=p_0\oplus C_0$};
+  \node[xr] (s1) at (11.3, 0)    {$S_1=p_1\oplus C_1$};
+  \node[xr] (s2) at (11.3,-1.1)  {$S_2=p_2\oplus C_2$};
+  \node[xr] (s3) at (11.3,-2.2)  {$S_3=p_3\oplus C_3$};
+  \draw[->, thick] (g10) -- (c2);
+  \draw[->, thick] (g10.east) -- (g20.west);
+  \draw[->, thick] (g10.south east) -- (g30.north west);
+  \draw[->, thick] (g32) -- (g30);
+  \draw[->, thick] (g20) -- (c3);
+  \draw[->, thick] (g30) -- (c4);
+  \draw[->] (c1) -- (s1);
+  \draw[->] (c2) -- (s2);
+  \draw[->] (c3) -- (s3);
+  \draw[->] (c4.east) -- ++(0.8,0) node[right] {$C_4$};
+  \node[red!70!black] (cin) at (2.3,1.1) {$C_0$ (from DFF)};
+  \draw[c0] (cin) -- (s0.west);
+  \foreach \n in {c1,c2,c3,c4} \draw[c0] (\n.north) ++(0.55,0.32) -- ++(0,-0.32);
+  \foreach \n in {c1,c2,c3,c4} \node[red!70!black, font=\tiny] at ($(\n.north)+(0.75,0.25)$) {$C_0$};
+  \node[font=\tiny, align=center, below=1mm of st] {settle while CLK high\\($g_i,t_i,T$ feed domino inputs)};
+  \node[font=\tiny, below=0.5mm of g30] {footed domino, evaluate while CLK low};
+  \node[font=\tiny, align=left, anchor=north] at (11.5,-3.7) {each $S_i$ drives a\\$20\lambda/10\lambda$ load inv.\\and the output DFF};
+  \foreach \u/\v in {g10/g20,g20/c3,c3/s3} \draw[->, ultra thick, orange!80!black] (\u) -- (\v);
+  \node[font=\tiny, orange!70!black, anchor=west] at (-1.2,-4.3)
+     {thick orange: longest path $g_0\!\to\!G_{1:0}\!\to\!G_{2:0}\!\to\!C_3\!\to\!S_3$ (three domino levels)};
+\end{tikzpicture}}
+
+\newcommand{\claFloorplan}{%
+\begin{tikzpicture}[x=1mm, y=0.9mm,
+  ff/.style={fill=green!14, draw=black!60}, pgs/.style={fill=blue!10, draw=black!60},
+  dm/.style={fill=orange!20, draw=black!60}, sm/.style={fill=violet!12, draw=black!60},
+  ck/.style={fill=gray!25, draw=black!60}]
+  \draw[ff] (0.0,0) rectangle ++(10.6,12); \node[rotate=90,font=\tiny] at (5.3,6) {DFF $A_0$};
+  \draw[ff] (10.6,0) rectangle ++(10.6,12); \node[rotate=90,font=\tiny] at (15.9,6) {DFF $B_0$};
+  \draw[pgs] (21.2,0) rectangle ++(5.0,12); \node[rotate=90,font=\tiny] at (23.7,6) {$g$$_0$};
+  \draw[pgs] (26.2,0) rectangle ++(5.0,12); \node[rotate=90,font=\tiny] at (28.7,6) {$t$$_0$};
+  \draw[pgs] (31.2,0) rectangle ++(5.6,12); \node[rotate=90,font=\tiny] at (34.0,6) {$p$$_0$};
+  \draw[ff] (36.8,0) rectangle ++(10.6,12); \node[rotate=90,font=\tiny] at (42.1,6) {DFF $C_0$};
+  \draw[ck] (47.4,0) rectangle ++(3.2,12); \node[rotate=90,font=\tiny] at (49.0,6) {clkb};
+  \draw[dm] (50.6,0) rectangle ++(8.4,12); \node[rotate=90,font=\tiny] at (54.8,6) {$C_1$};
+  \draw[pgs] (59.0,0) rectangle ++(5.6,12); \node[rotate=90,font=\tiny] at (61.8,6) {XOR $S_0$};
+  \draw[sm] (64.6,0) rectangle ++(2.0,12); \node[rotate=90,font=\tiny] at (65.6,6) {};
+  \draw[ff] (66.6,0) rectangle ++(10.6,12); \node[rotate=90,font=\tiny] at (71.9,6) {DFF $S_0$};
+  \fill[cyan!15] (0,13.2) rectangle (77.2,18.6); \node[anchor=west,font=\tiny] at (1,15.9) {channel 0: 6 m3 tracks};
+  \node[anchor=east,font=\scriptsize] at (-3.5,6) {row 0};
+  \draw[thick,red!60!black] (-2.4,0) -- (77.2,0); \draw[thick,red!60!black] (0,12) -- (92.6,12);
+  \draw[ff] (0.0,24) rectangle ++(10.6,12); \node[rotate=90,font=\tiny] at (5.3,30) {DFF $A_1$};
+  \draw[ff] (10.6,24) rectangle ++(10.6,12); \node[rotate=90,font=\tiny] at (15.9,30) {DFF $B_1$};
+  \draw[pgs] (21.2,24) rectangle ++(5.0,12); \node[rotate=90,font=\tiny] at (23.7,30) {$g$$_1$};
+  \draw[pgs] (26.2,24) rectangle ++(5.0,12); \node[rotate=90,font=\tiny] at (28.7,30) {$t$$_1$};
+  \draw[pgs] (31.2,24) rectangle ++(5.6,12); \node[rotate=90,font=\tiny] at (34.0,30) {$p$$_1$};
+  \draw[pgs] (36.8,24) rectangle ++(5.0,12); \node[rotate=90,font=\tiny] at (39.3,30) {$T_{1:0}$};
+  \draw[dm] (41.8,24) rectangle ++(8.4,12); \node[rotate=90,font=\tiny] at (46.0,30) {$G_{1:0}$};
+  \draw[dm] (50.2,24) rectangle ++(8.4,12); \node[rotate=90,font=\tiny] at (54.4,30) {$C_2$};
+  \draw[pgs] (58.6,24) rectangle ++(5.6,12); \node[rotate=90,font=\tiny] at (61.4,30) {XOR $S_1$};
+  \draw[sm] (64.2,24) rectangle ++(2.0,12); \node[rotate=90,font=\tiny] at (65.2,30) {};
+  \draw[ff] (66.2,24) rectangle ++(10.6,12); \node[rotate=90,font=\tiny] at (71.5,30) {DFF $S_1$};
+  \fill[cyan!15] (0,37.2) rectangle (76.8,43.5); \node[anchor=west,font=\tiny] at (1,40.4) {channel 1: 7 m3 tracks};
+  \node[anchor=east,font=\scriptsize] at (-3.5,30) {row 1};
+  \draw[thick,red!60!black] (-2.4,24) -- (76.8,24); \draw[thick,red!60!black] (0,36) -- (92.6,36);
+  \draw[ff] (0.0,48) rectangle ++(10.6,12); \node[rotate=90,font=\tiny] at (5.3,54) {DFF $A_2$};
+  \draw[ff] (10.6,48) rectangle ++(10.6,12); \node[rotate=90,font=\tiny] at (15.9,54) {DFF $B_2$};
+  \draw[pgs] (21.2,48) rectangle ++(5.0,12); \node[rotate=90,font=\tiny] at (23.7,54) {$g$$_2$};
+  \draw[pgs] (26.2,48) rectangle ++(5.0,12); \node[rotate=90,font=\tiny] at (28.7,54) {$t$$_2$};
+  \draw[pgs] (31.2,48) rectangle ++(5.6,12); \node[rotate=90,font=\tiny] at (34.0,54) {$p$$_2$};
+  \draw[pgs] (36.8,48) rectangle ++(5.0,12); \node[rotate=90,font=\tiny] at (39.3,54) {$T_{3:2}$};
+  \draw[pgs] (41.8,48) rectangle ++(5.0,12); \node[rotate=90,font=\tiny] at (44.3,54) {$T_{2:0}$};
+  \draw[dm] (46.8,48) rectangle ++(8.4,12); \node[rotate=90,font=\tiny] at (51.0,54) {$G_{3:2}$};
+  \draw[dm] (55.2,48) rectangle ++(8.4,12); \node[rotate=90,font=\tiny] at (59.4,54) {$G_{2:0}$};
+  \draw[dm] (63.6,48) rectangle ++(8.4,12); \node[rotate=90,font=\tiny] at (67.8,54) {$C_3$};
+  \draw[pgs] (72.0,48) rectangle ++(5.6,12); \node[rotate=90,font=\tiny] at (74.8,54) {XOR $S_2$};
+  \draw[sm] (77.6,48) rectangle ++(2.0,12); \node[rotate=90,font=\tiny] at (78.6,54) {};
+  \draw[ff] (79.6,48) rectangle ++(10.6,12); \node[rotate=90,font=\tiny] at (84.9,54) {DFF $S_2$};
+  \fill[cyan!15] (0,61.2) rectangle (90.2,69.3); \node[anchor=west,font=\tiny] at (1,65.2) {channel 2: 9 m3 tracks};
+  \node[anchor=east,font=\scriptsize] at (-3.5,54) {row 2};
+  \draw[thick,red!60!black] (-2.4,48) -- (90.2,48); \draw[thick,red!60!black] (0,60) -- (92.6,60);
+  \draw[ff] (0.0,72) rectangle ++(10.6,12); \node[rotate=90,font=\tiny] at (5.3,78) {DFF $A_3$};
+  \draw[ff] (10.6,72) rectangle ++(10.6,12); \node[rotate=90,font=\tiny] at (15.9,78) {DFF $B_3$};
+  \draw[pgs] (21.2,72) rectangle ++(5.0,12); \node[rotate=90,font=\tiny] at (23.7,78) {$g$$_3$};
+  \draw[pgs] (26.2,72) rectangle ++(5.0,12); \node[rotate=90,font=\tiny] at (28.7,78) {$t$$_3$};
+  \draw[pgs] (31.2,72) rectangle ++(5.6,12); \node[rotate=90,font=\tiny] at (34.0,78) {$p$$_3$};
+  \draw[pgs] (36.8,72) rectangle ++(5.0,12); \node[rotate=90,font=\tiny] at (39.3,78) {$T_{3:0}$};
+  \draw[dm] (41.8,72) rectangle ++(8.4,12); \node[rotate=90,font=\tiny] at (46.0,78) {$G_{3:0}$};
+  \draw[dm] (50.2,72) rectangle ++(8.4,12); \node[rotate=90,font=\tiny] at (54.4,78) {$C_4$};
+  \draw[ff] (58.6,72) rectangle ++(10.6,12); \node[rotate=90,font=\tiny] at (63.9,78) {DFF $C_4$};
+  \draw[pgs] (69.2,72) rectangle ++(5.6,12); \node[rotate=90,font=\tiny] at (72.0,78) {XOR $S_3$};
+  \draw[sm] (74.8,72) rectangle ++(2.0,12); \node[rotate=90,font=\tiny] at (75.8,78) {};
+  \draw[ff] (76.8,72) rectangle ++(10.6,12); \node[rotate=90,font=\tiny] at (82.1,78) {DFF $S_3$};
+  \fill[cyan!15] (0,85.2) rectangle (87.4,91.5); \node[anchor=west,font=\tiny] at (1,88.4) {channel 3: 7 m3 tracks};
+  \node[anchor=east,font=\scriptsize] at (-3.5,78) {row 3};
+  \draw[thick,red!60!black] (-2.4,72) -- (87.4,72); \draw[thick,red!60!black] (0,84) -- (92.6,84);
+  \draw[very thick, red!60!black] (-2.4,0) -- (-2.4,72) node[midway, left, font=\tiny, xshift=-6mm] {};
+  \draw[very thick, red!60!black] (92.6,12) -- (92.6,84) node[pos=0.97, right, font=\tiny] {VDD strap};
+  \draw[<->] (96.2,0) -- node[right,font=\tiny] {$P_V$=120$\lambda$} (96.2,12);
+  \node[font=\tiny, anchor=north west] at (0,-1.5) {Scale: 1 mm = 10$\lambda$. GND strap (left) and VDD strap (right) join the rails of all rows; nets between rows use vertical metal4 spines.};
+\end{tikzpicture}}

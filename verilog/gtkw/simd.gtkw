@@ -1,0 +1,43 @@
+[dumpfile] "../sim/tb_simd_add8.vcd"
+[size] 1600 900
+[pos] -1 -1
+[sst_width] 1
+[signals_width] 260
+[sst_expanded] 0
+@200
+-Test / vector description
+@820
+tb_simd_add8.test[127:0]
+tb_simd_add8.note[191:0]
+@200
+-Clock / inputs (applied at falling edge)
+@28
+tb_simd_add8.clk
+tb_simd_add8.mode
+@22
+tb_simd_add8.a[7:0]
+tb_simd_add8.b[7:0]
+@28
+tb_simd_add8.cin0
+@200
+-Internal (cycle after the inputs)
+@28
+tb_simd_add8.dut.mode_q
+tb_simd_add8.dut.c4_d
+tb_simd_add8.dut.cin1
+@200
+-Registered outputs (2 edges later)
+@22
+tb_simd_add8.sum[7:0]
+@28
+tb_simd_add8.c4
+tb_simd_add8.cout
+@200
+-Self-check ({cout,c4,sum})
+@22
+tb_simd_add8.exp_val[9:0]
+tb_simd_add8.got_val[9:0]
+@28
+tb_simd_add8.ok
+@24
+tb_simd_add8.errors

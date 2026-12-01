@@ -1,0 +1,55 @@
+timestamp 1794226407
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use inv GI 1 0 0 0 1 0
+use and2 GA 1 0 20 0 1 0
+node "cin1" 1 907.587 63 53 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 420 178 25 20 0 0 0 0 0 0
+node "modeb" 3 1823.74 13 53 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 840 356 130 62 0 0 0 0 0 0
+node "mode" 1 862.749 3 57 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 400 170 25 20 0 0 0 0 0 0
+node "c4" 2 1008.47 23 53 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 465 196 25 20 0 0 0 0 0 0
+node "gnd" 1 333.216 0 0 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 560 156 0 0 0 0 0 0 0 0 0 0
+node "vdd" 1 333.216 0 112 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 560 156 0 0 0 0 0 0 0 0 0 0
+cap "modeb" "mode" 176.58
+cap "vdd" "c4" 143.028
+cap "vdd" "cin1" 143.028
+cap "modeb" "c4" 427.572
+cap "modeb" "vdd" 286.056
+cap "mode" "vdd" 143.028
+subcap "cin1" -700.219
+subcap "modeb" -1616.37
+subcap "mode" -544.649
+subcap "c4" -695.81
+cap "GA/b" "GA/a_11_84#" 431.015
+cap "GA/out" "GA/vdd" 382.612
+cap "GI/in" "GI/out" 8.352
+cap "GA/a" "GI/out" 79.17
+cap "GI/gnd" "GI/out" 137.46
+cap "GA/vdd" "GI/out" 382.612
+cap "GA/vdd" "GI/out" 109.968
+cap "GA/b" "GA/a" -1.42109e-14
+cap "GA/vdd" "GI/in" 360.076
+cap "GA/a" "GA/vdd" 397.386
+cap "GA/vdd" "GA/a" 128.461
+cap "GI/in" "GI/vdd" 128.461
+cap "GA/b" "GA/vdd" 64.2042
+cap "GA/b" "modeb" 5.292
+cap "GI/out" "GI/vdd" 27.492
+cap "cin1" "GI/vdd" 156.01
+cap "GA/a_11_84#" "modeb" 60.2684
+cap "GA/out" "cin1" 46.6192
+cap "mode" "GI/vdd" 207.295
+cap "c4" "GI/vdd" 207.295
+cap "GI/out" "modeb" 46.6192
+cap "GI/vdd" "modeb" 274.864
+merge "GA/a" "c4" -965.929 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -215 -101 -10 -14 0 0 0 0 0 0
+merge "GA/b" "GI/out" -1805.31 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -370 -178 -130 -62 0 0 0 0 0 0
+merge "GI/out" "modeb"
+merge "GA/gnd" "GI/gnd" -349.248 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -560 -172 0 0 0 0 0 0 0 0 0 0
+merge "GI/gnd" "gnd"
+merge "GA/vdd" "GI/vdd" -477.85 0 0 0 0 -144 -54 0 0 0 0 0 0 0 0 -560 -172 0 0 0 0 0 0 0 0 0 0
+merge "GI/vdd" "vdd"
+merge "GI/in" "mode" -862.749 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -185 -89 -25 -20 0 0 0 0 0 0
+merge "GA/out" "cin1" -881.025 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -185 -89 -25 -20 0 0 0 0 0 0

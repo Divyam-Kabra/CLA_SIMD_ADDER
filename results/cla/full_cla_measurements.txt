@@ -1,0 +1,294 @@
+******
+** ngspice-45.2 : Circuit level simulation program
+** Compiled with KLU Direct Linear Solver
+** The U. C. Berkeley CAD Group
+** Copyright 1985-1994, Regents of the University of California.
+** Copyright 2001-2025, The ngspice team.
+** Please get your ngspice manual from https://ngspice.sourceforge.io/docs.html
+** Please file your bug-reports at http://ngspice.sourceforge.net/bugrep.html
+** Creation Date: Fri Sep 12 11:58:13 UTC 2025
+******
+
+Note: No compatibility mode selected!
+
+
+Circuit: * complete 4-bit cla integration testbench (dynamic worst-case inputs)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+a0                                         1.8
+a1                                         1.8
+a2                                         1.8
+a3                                         1.8
+b0                                           0
+b1                                           0
+b2                                           0
+b3                                           0
+c0                                           0
+x_ff_a0.d1                            0.429467
+x_ff_a0.mid1                       1.17416e-08
+x_ff_a0.d2                                 1.8
+x_ff_a0.int1                               1.8
+x_ff_a0.int2                       7.05522e-09
+x_ff_a0.mid2                               1.8
+x_ff_a0.d3                           0.0379132
+x_ff_a0.out1                          0.372201
+x_ff_a0.d4                         2.69565e-09
+a0_after                                     0
+x_ff_a1.d1                            0.429467
+x_ff_a1.mid1                       1.17416e-08
+x_ff_a1.d2                                 1.8
+x_ff_a1.int1                               1.8
+x_ff_a1.int2                       7.05522e-09
+x_ff_a1.mid2                               1.8
+x_ff_a1.d3                           0.0379132
+x_ff_a1.out1                          0.372201
+x_ff_a1.d4                         2.69565e-09
+a1_after                                     0
+x_ff_a2.d1                            0.429467
+x_ff_a2.mid1                       1.17416e-08
+x_ff_a2.d2                                 1.8
+x_ff_a2.int1                               1.8
+x_ff_a2.int2                       7.05523e-09
+x_ff_a2.mid2                               1.8
+x_ff_a2.d3                           0.0379132
+x_ff_a2.out1                          0.372201
+x_ff_a2.d4                         2.69565e-09
+a2_after                                     0
+x_ff_a3.d1                            0.429467
+x_ff_a3.mid1                       1.17416e-08
+x_ff_a3.d2                                 1.8
+x_ff_a3.int1                               1.8
+x_ff_a3.int2                       7.05522e-09
+x_ff_a3.mid2                               1.8
+x_ff_a3.d3                           0.0379132
+x_ff_a3.out1                          0.372201
+x_ff_a3.d4                         2.69565e-09
+a3_after                                     0
+x_ff_b0.d1                                 1.8
+x_ff_b0.mid1                               1.8
+x_ff_b0.d2                            0.429467
+x_ff_b0.int1                       1.17416e-08
+x_ff_b0.int2                               1.8
+x_ff_b0.mid2                          0.372201
+x_ff_b0.d3                         2.69565e-09
+x_ff_b0.out1                               1.8
+x_ff_b0.d4                         5.12939e-06
+b0_after                                     0
+x_ff_b1.d1                                 1.8
+x_ff_b1.mid1                               1.8
+x_ff_b1.d2                            0.429467
+x_ff_b1.int1                       1.17416e-08
+x_ff_b1.int2                               1.8
+x_ff_b1.mid2                          0.372201
+x_ff_b1.d3                         2.69565e-09
+x_ff_b1.out1                               1.8
+x_ff_b1.d4                         5.12939e-06
+b1_after                                     0
+x_ff_b2.d1                                 1.8
+x_ff_b2.mid1                               1.8
+x_ff_b2.d2                            0.429467
+x_ff_b2.int1                       1.17416e-08
+x_ff_b2.int2                               1.8
+x_ff_b2.mid2                          0.372201
+x_ff_b2.d3                         2.69565e-09
+x_ff_b2.out1                               1.8
+x_ff_b2.d4                         5.12939e-06
+b2_after                                     0
+x_ff_b3.d1                                 1.8
+x_ff_b3.mid1                               1.8
+x_ff_b3.d2                            0.429467
+x_ff_b3.int1                       1.17416e-08
+x_ff_b3.int2                               1.8
+x_ff_b3.mid2                          0.372201
+x_ff_b3.d3                         2.69565e-09
+x_ff_b3.out1                               1.8
+x_ff_b3.d4                          5.1294e-06
+b3_after                                     0
+x_ff_c0.d1                                 1.8
+x_ff_c0.mid1                               1.8
+x_ff_c0.d2                            0.429467
+x_ff_c0.int1                       1.17416e-08
+x_ff_c0.int2                               1.8
+x_ff_c0.mid2                          0.372201
+x_ff_c0.d3                         2.69565e-09
+x_ff_c0.out1                               1.8
+x_ff_c0.d4                          5.1294e-06
+c0_after                                     0
+x_ff_s0.d1                                 1.8
+s0_before                                    0
+x_ff_s0.mid1                               1.8
+x_ff_s0.d2                            0.429467
+x_ff_s0.int1                       1.17416e-08
+x_ff_s0.int2                               1.8
+x_ff_s0.mid2                          0.372201
+x_ff_s0.d3                         2.69565e-09
+x_ff_s0.out1                               1.8
+x_ff_s0.d4                          5.1294e-06
+s0                                           0
+x_ff_s1.d1                                 1.8
+s1_before                                    0
+x_ff_s1.mid1                               1.8
+x_ff_s1.d2                            0.429467
+x_ff_s1.int1                       1.17416e-08
+x_ff_s1.int2                               1.8
+x_ff_s1.mid2                          0.372201
+x_ff_s1.d3                         2.69565e-09
+x_ff_s1.out1                               1.8
+x_ff_s1.d4                          5.1294e-06
+s1                                           0
+x_ff_s2.d1                                 1.8
+s2_before                                    0
+x_ff_s2.mid1                               1.8
+x_ff_s2.d2                            0.429467
+x_ff_s2.int1                       1.17416e-08
+x_ff_s2.int2                               1.8
+x_ff_s2.mid2                          0.372201
+x_ff_s2.d3                         2.69565e-09
+x_ff_s2.out1                               1.8
+x_ff_s2.d4                          5.1294e-06
+s2                                           0
+x_ff_s3.d1                                 1.8
+s3_before                                    0
+x_ff_s3.mid1                               1.8
+x_ff_s3.d2                            0.429467
+x_ff_s3.int1                       1.17416e-08
+x_ff_s3.int2                               1.8
+x_ff_s3.mid2                          0.372201
+x_ff_s3.d3                         2.69565e-09
+x_ff_s3.out1                               1.8
+x_ff_s3.d4                          5.1294e-06
+s3                                           0
+x_ff_cout.d1                               1.8
+cout_before                                  0
+x_ff_cout.mid1                             1.8
+x_ff_cout.d2                          0.429467
+x_ff_cout.int1                     1.17416e-08
+x_ff_cout.int2                             1.8
+x_ff_cout.mid2                        0.372201
+x_ff_cout.d3                       2.69565e-09
+x_ff_cout.out1                             1.8
+x_ff_cout.d4                        5.1294e-06
+cout                                         0
+c0_bar                                     1.8
+x_cla_4_bit.x_xor4.a_bar                   1.8
+node01                             1.03378e-08
+x_cla_4_bit.x_xor3.a_bar                   1.8
+node11                             1.03378e-08
+x_cla_4_bit.x_xor2.a_bar                   1.8
+node21                             1.03378e-08
+x_cla_4_bit.x_xor1.a_bar                   1.8
+node31                             1.03378e-08
+x_cla_4_bit.x_nor4.int1                    1.8
+p0_bar                                     1.8
+x_cla_4_bit.x_nor3.int1                    1.8
+p1_bar                                     1.8
+x_cla_4_bit.x_nor2.int1                    1.8
+p2_bar                                     1.8
+x_cla_4_bit.x_nor1.int1                    1.8
+p3_bar                                     1.8
+g0_bar                                     1.8
+x_cla_4_bit.x_nand4.int1             0.0379132
+g1_bar                                     1.8
+x_cla_4_bit.x_nand3.int1             0.0379132
+g2_bar                                     1.8
+x_cla_4_bit.x_nand2.int1             0.0379132
+g3_bar                                     1.8
+x_cla_4_bit.x_nand1.int1             0.0379132
+x_cla_4_bit.x_or4.x1.int1              1.75619
+x_cla_4_bit.x_or4.int1             1.80349e-09
+node02                                     1.8
+x_cla_4_bit.x_or3.x1.int1              1.75619
+x_cla_4_bit.x_or3.int1              1.8035e-09
+node12                                     1.8
+x_cla_4_bit.x_or2.x1.int1              1.75619
+x_cla_4_bit.x_or2.int1              1.8035e-09
+node22                                     1.8
+x_cla_4_bit.x_or1.x1.int1              1.75619
+x_cla_4_bit.x_or1.int1              1.8035e-09
+node32                                     1.8
+node03                             7.54377e-09
+x_cla_4_bit.x_nand8.int1           3.77189e-09
+node13                             1.44918e-08
+x_cla_4_bit.x_nand7.int1           7.24588e-09
+node23                             1.44918e-08
+x_cla_4_bit.x_nand6.int1           7.24588e-09
+node33                             1.44918e-08
+x_cla_4_bit.x_nand5.int1           7.24588e-09
+x_cla_4_bit.x_nor7.int1                1.75619
+node14                             1.80349e-09
+x_cla_4_bit.x_nor6.int1                1.75619
+node24                             1.80349e-09
+x_cla_4_bit.x_nor5.int1                1.75619
+node34                             1.80349e-09
+x_cla_4_bit.x_and3.int1                    1.8
+x_cla_4_bit.x_and3.x1.int1           0.0379132
+node15                             7.05522e-09
+x_cla_4_bit.x_and2.int1                    1.8
+x_cla_4_bit.x_and2.x1.int1           0.0379132
+node25                             7.05522e-09
+x_cla_4_bit.x_and1.int1                    1.8
+x_cla_4_bit.x_and1.x1.int1           0.0379132
+node35                             7.05522e-09
+x_cla_4_bit.x_or6.x1.int1                  1.8
+x_cla_4_bit.x_or6.int1                     1.8
+node16                             4.03251e-09
+x_cla_4_bit.x_or5.x1.int1                  1.8
+x_cla_4_bit.x_or5.int1                     1.8
+node26                             4.03251e-09
+x_cla_4_bit.x_nor8.int1                    1.8
+gout_bar                                   1.8
+pout_bar                                   1.8
+x_cla_4_bit.x_nand9.int1             0.0379132
+x_cla_4_bit.x_or7.x1.int1              1.75619
+x_cla_4_bit.x_or7.int1             1.80349e-09
+node36                                     1.8
+x_cla_4_bit.x_nand10.int1         -1.73119e-55
+x_cla_4_bit.x_xor8.a_bar                   1.8
+x_cla_4_bit.x_xor7.a_bar                   1.8
+x_cla_4_bit.x_xor6.a_bar                   1.8
+x_cla_4_bit.x_xor5.a_bar                   1.8
+vc0#branch                                   0
+vb3#branch                                   0
+vb2#branch                                   0
+vb1#branch                                   0
+vb0#branch                                   0
+va3#branch                            -1.8e+10
+va2#branch                            -1.8e+10
+va1#branch                            -1.8e+10
+va0#branch                            -1.8e+10
+vclk#branch                                  0
+vdd#branch                         -0.00116276
+
+ Reference value :  1.45000e-11 Reference value :  1.07500e-10 Reference value :  2.01500e-10 Reference value :  2.95500e-10 Reference value :  3.91500e-10 Reference value :  4.87500e-10 Reference value :  5.74500e-10 Reference value :  6.60500e-10 Reference value :  7.51500e-10 Reference value :  8.47500e-10 Reference value :  9.41500e-10 Reference value :  1.02950e-09 Reference value :  1.13050e-09 Reference value :  1.23250e-09 Reference value :  1.32050e-09 Reference value :  1.40050e-09 Reference value :  1.49450e-09 Reference value :  1.57150e-09 Reference value :  1.65750e-09 Reference value :  1.75450e-09 Reference value :  1.85550e-09 Reference value :  1.95450e-09 Reference value :  2.04650e-09 Reference value :  2.14250e-09 Reference value :  2.24050e-09 Reference value :  2.33450e-09 Reference value :  2.42650e-09 Reference value :  2.51150e-09 Reference value :  2.60650e-09 Reference value :  2.69550e-09 Reference value :  2.77550e-09 Reference value :  2.86650e-09 Reference value :  2.95550e-09 Reference value :  3.04050e-09 Reference value :  3.12550e-09 Reference value :  3.21350e-09 Reference value :  3.30650e-09 Reference value :  3.39650e-09 Reference value :  3.48850e-09 Reference value :  3.57250e-09 Reference value :  3.65850e-09 Reference value :  3.74550e-09 Reference value :  3.83150e-09 Reference value :  3.91350e-09 Reference value :  3.99650e-09 Reference value :  4.08550e-09 Reference value :  4.17550e-09 Reference value :  4.26650e-09 Reference value :  4.36150e-09 Reference value :  4.45250e-09 Reference value :  4.53450e-09 Reference value :  4.62950e-09 Reference value :  4.72950e-09 Reference value :  4.82550e-09 Reference value :  4.91550e-09 Reference value :  5.00000e-09 Reference value :  5.06550e-09 Reference value :  5.13650e-09 Reference value :  5.21750e-09 Reference value :  5.30650e-09 Reference value :  5.40350e-09 Reference value :  5.49750e-09 Reference value :  5.58450e-09 Reference value :  5.67650e-09 Reference value :  5.76750e-09 Reference value :  5.86450e-09 Reference value :  5.94750e-09 Reference value :  6.02150e-09 Reference value :  6.10150e-09 Reference value :  6.19450e-09 Reference value :  6.28650e-09 Reference value :  6.37850e-09 Reference value :  6.48050e-09 Reference value :  6.56350e-09 Reference value :  6.66450e-09 Reference value :  6.76250e-09 Reference value :  6.85950e-09 Reference value :  6.94750e-09 Reference value :  7.02550e-09 Reference value :  7.10150e-09 Reference value :  7.18850e-09 Reference value :  7.27050e-09 Reference value :  7.35450e-09 Reference value :  7.44850e-09 Reference value :  7.53350e-09 Reference value :  7.62550e-09 Reference value :  7.71750e-09 Reference value :  7.81050e-09 Reference value :  7.89750e-09 Reference value :  7.99150e-09 Reference value :  8.07150e-09 Reference value :  8.17050e-09 Reference value :  8.27050e-09 Reference value :  8.35750e-09 Reference value :  8.44350e-09 Reference value :  8.52450e-09 Reference value :  8.61050e-09 Reference value :  8.70850e-09 Reference value :  8.80150e-09 Reference value :  8.89450e-09 Reference value :  8.99750e-09 Reference value :  9.08650e-09 Reference value :  9.18450e-09 Reference value :  9.28350e-09 Reference value :  9.38150e-09 Reference value :  9.47250e-09 Reference value :  9.54850e-09 Reference value :  9.64450e-09 Reference value :  9.73750e-09 Reference value :  9.82650e-09 Reference value :  9.92150e-09
+No. of Data Rows : 10117
+
+  Measurements for Transient Analysis
+
+
+
+The file "results/cla/full_cla_out.ps" may be printed on a postscript printer.
+
+The file "results/cla/full_cla_a_inputs.ps" may be printed on a postscript printer.
+
+The file "results/cla/full_cla_b_inputs.ps" may be printed on a postscript printer.
+
+The file "results/cla/full_cla_before_ff.ps" may be printed on a postscript printer.
+[?2004hngspice 2 -> 
+x0 = -9.03226e-10, y0 = 12.5349    x1 = -6.88172e-10, y1 = 13.3953
+dx = 2.15054e-10, dy = 0.860465
+dy/dx = 4.00116e+09    dx/dy = 2.49927e-10
+
+x0 = 5.5375e-09, y0 = -3.64912    x1 = 5.5375e-09, y1 = -5.15789
+dx = 0, dy = -1.50877
+quit
+[?2004lngspice-45.2 done

@@ -1,0 +1,70 @@
+tspc_setup_plot
+.include "../../models/TSMC_180nm.txt"
+
+.param vdd=1.8
+.param LAMBDA=0.09u
+.param width_N={10*LAMBDA}
+.param width_P={2*width_N}
+.global vdd gnd
+
+Vdd vdd gnd dc 1.8
+Vin  in  gnd pulse(0 1.8 9.0n 10p 10p 20n 40n)
+Vclk clk gnd pulse(0 1.8 10n 10p 10p 10n 20n)
+
+.subckt inv out in width_N={width_N} width_P={width_P}
+    MP out in vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    MN out in gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends inv
+
+.subckt ff_tspc out in clk width_N={width_N} width_P={width_P}
+    M1 d1 in vdd vdd CMOSP W={2*width_P} L={2*LAMBDA} AS={5*2*width_P*LAMBDA} PS={10*LAMBDA+2*2*width_P} AD={5*2*width_P*LAMBDA} PD={10*LAMBDA+2*2*width_P}
+    M2 mid1 clk d1 vdd CMOSP W={2*width_P} L={2*LAMBDA} AS={5*2*width_P*LAMBDA} PS={10*LAMBDA+2*2*width_P} AD={5*2*width_P*LAMBDA} PD={10*LAMBDA+2*2*width_P}
+    M3 mid1 in gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+    M4 d2 mid1 vdd vdd CMOSP W={2*width_P} L={2*LAMBDA} AS={5*2*width_P*LAMBDA} PS={10*LAMBDA+2*2*width_P} AD={5*2*width_P*LAMBDA} PD={10*LAMBDA+2*2*width_P}
+    M5 int1 clk d2 vdd CMOSP W={2*width_P} L={2*LAMBDA} AS={5*2*width_P*LAMBDA} PS={10*LAMBDA+2*2*width_P} AD={5*2*width_P*LAMBDA} PD={10*LAMBDA+2*2*width_P}
+    M6 int1 mid1 gnd gnd CMOSN W={width_N} L={2*LAMBDA} AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N} AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+
+    x_rep int2 int1 inv width_N={10*LAMBDA} width_P={20*LAMBDA}
+
+    M7 mid2 int2 vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    M8 mid2 clk d3 gnd CMOSN W={2*width_N} L={2*LAMBDA} AS={5*2*width_N*LAMBDA} PS={10*LAMBDA+2*2*width_N} AD={5*2*width_N*LAMBDA} PD={10*LAMBDA+2*2*width_N}
+    M9 d3 int2 gnd gnd CMOSN W={2*width_N} L={2*LAMBDA} AS={5*2*width_N*LAMBDA} PS={10*LAMBDA+2*2*width_N} AD={5*2*width_N*LAMBDA} PD={10*LAMBDA+2*2*width_N}
+
+    M10 out1 mid2 vdd vdd CMOSP W={width_P} L={2*LAMBDA} AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P} AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    M11 out1 clk d4 gnd CMOSN W={2*width_N} L={2*LAMBDA} AS={5*2*width_N*LAMBDA} PS={10*LAMBDA+2*2*width_N} AD={5*2*width_N*LAMBDA} PD={10*LAMBDA+2*2*width_N}
+    M12 d4 mid2 gnd gnd CMOSN W={2*width_N} L={2*LAMBDA} AS={5*2*width_N*LAMBDA} PS={10*LAMBDA+2*2*width_N} AD={5*2*width_N*LAMBDA} PD={10*LAMBDA+2*2*width_N}
+
+    x2 out out1 inv width_N={10*LAMBDA} width_P={20*LAMBDA}
+.ends ff_tspc
+
+x1 out in clk ff_tspc width_N={width_N} width_P={width_P}
+.ic v(out)=0
+
+.control
+let points = 50
+let d_delays = vector(points)
+let tcq_rises = vector(points)
+let idx = 0
+let d_delay = 9.85n
+
+while idx < points
+    alter @Vin[pulse] = [ 0 1.8 $&d_delay 10p 10p 20n 40n ]
+    tran 1ps 15ns
+    meas tran tcq TRIG V(clk) VAL=0.9 RISE=1 TARG V(out) VAL=0.9 RISE=1
+
+    let d_delays[idx] = (10n - d_delay) * 1e12
+    let tcq_rises[idx] = tcq * 1e12
+
+    let idx = idx + 1
+    let d_delay = d_delay + 0.002n
+end
+
+set hcopypscolor = 1
+set color0 = white
+set color1 = black
+
+plot tcq_rises vs d_delays xlabel "Setup Time (ps)" ylabel "t_CQ (ps)"
+hardcopy results/dff/tspc_timing_plot.ps tcq_rises vs d_delays xlabel "Setup Time (ps)" ylabel "t_CQ (ps)"
+.endc
+.end

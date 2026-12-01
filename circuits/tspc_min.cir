@@ -1,0 +1,37 @@
+tspc_min
+.include "models/TSMC_180nm.txt"
+
+Vdd vdd 0 1.8
+Vclk clk 0 PULSE(0 1.8 1n 50p 50p 0.95n 2n)
+Vd d 0 PWL(0 0 0.4n 0 0.45n 1.8 1.5n 1.8 1.55n 0 3.5n 0 3.55n 1.8 6.2n 1.8 6.25n 0)
+
+Mp1 a d vdd vdd CMOSP W=3.6u L=0.18u
+Mp2 x clk a vdd CMOSP W=3.6u L=0.18u
+Mn1 x d 0 0 CMOSN W=0.9u L=0.18u
+Mp3 y clk vdd vdd CMOSP W=1.8u L=0.18u
+Mn2 y x m 0 CMOSN W=1.8u L=0.18u
+Mn3 m clk 0 0 CMOSN W=1.8u L=0.18u
+Mp4 qb y vdd vdd CMOSP W=1.8u L=0.18u
+Mn4 qb clk k 0 CMOSN W=1.8u L=0.18u
+Mn5 k y 0 0 CMOSN W=1.8u L=0.18u
+Mp5 q qb vdd vdd CMOSP W=1.8u L=0.18u
+Mn6 q qb 0 0 CMOSN W=0.9u L=0.18u
+Mpl ql q vdd vdd CMOSP W=1.8u L=0.18u
+Mnl ql q 0 0 CMOSN W=0.9u L=0.18u
+
+.ic v(qb)=1.8
+.tran 5p 9n
+
+.control
+run
+meas tran tcq_lh trig v(clk) val=0.9 rise=1 targ v(q) val=0.9 rise=1
+meas tran tcq_hl trig v(clk) val=0.9 rise=2 targ v(q) val=0.9 fall=1
+meas tran q_2p0n find v(q) at=2.0n
+meas tran q_3p4n find v(q) at=3.4n
+meas tran q_4p5n find v(q) at=4.5n
+meas tran q_5p5n find v(q) at=5.5n
+meas tran q_6p9n find v(q) at=6.9n
+meas tran q_8p0n find v(q) at=8.0n
+wrdata results/tspc_min.csv v(clk) v(d) v(q) v(x) v(y) v(qb)
+.endc
+.end

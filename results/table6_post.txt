@@ -1,0 +1,8 @@
+inv    tplh    33.80  tphl    30.29  tpd    32.04 ps
+nand2  tplh    57.09  tphl    38.26  tpd    47.67 ps
+nor2   tplh    53.79  tphl    60.18  tpd    56.99 ps
+and2   tplh    83.14  tphl   101.91  tpd    92.52 ps
+or2    tplh   108.73  tphl    97.93  tpd   103.33 ps
+xor2   tplh    49.74  tphl    85.06  tpd    67.40 ps
+domao  tplh    84.96  tphl   136.09  tpd   110.53 ps
+tspc   tcq 143.28  tsetup 57.91  thold 12.89 ps

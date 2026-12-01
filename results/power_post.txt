@@ -1,0 +1,6 @@
+period_ps 1319.60
+f_GHz 0.7578
+p_avg_mW 2.0458
+p_clk_mW 0.1318
+i_peak_mA 18.308
+p_peak_mW 32.954

@@ -1,0 +1,207 @@
+\vspace{8pt}
+\begin{center}
+{\normalsize\bfseries\scshape Part III: Verilog HDL Description and Verification}
+\end{center}
+\vspace{-2pt}
+
+\section{Behavioural Description (Part III-Q1)}
+Both designs are described at the behavioural (RTL) level and reuse one combinational core, so the HDL mirrors the circuit of Parts~I and~II.
+
+\subsection{Combinational 4-bit CLA core}
+\texttt{cla4\_core} implements exactly the factored equations of Section~I: $g=a\,b$, $t=a+b$, $p=a\oplus b$; two-input group terms $G_{1:0}, G_{3:2}, G_{2:0}, G_{3:0}$ and $T_{1:0}\ldots T_{3:0}$; every carry of the form $G+T\cdot c_{in}$, with $c_{in}$ entering at the last level; and $S=p\oplus\{C_3,C_2,C_1,c_{in}\}$.
+\begin{verbatim}
+wire [3:0] g = a & b, t = a | b, p = a ^ b;
+wire G10 = g[1] | (t[1] & g[0]);
+wire G32 = g[3] | (t[3] & g[2]);
+wire T10 = t[1] & t[0], T32 = t[3] & t[2];
+wire G20 = g[2] | (t[2] & G10);
+wire G30 = G32  | (T32  & G10);
+wire T20 = t[2] & T10,  T30 = T32 & T10;
+wire c1 = g[0] | (t[0] & cin);
+wire c2 = G10  | (T10  & cin);
+wire c3 = G20  | (T20  & cin);
+wire c4 = G30  | (T30  & cin);
+assign s = p ^ {c3, c2, c1, cin};
+assign cout = c4;
+\end{verbatim}
+
+\subsection{Registered 4-bit CLA (\texttt{cla4})}
+As in Fig.~\ref{fig:cla_given}, the operands $A$, $B$, $C_0$ are captured by positive-edge registers, the core computes the sum, and output registers capture $S$ and $C_4$ at the next rising edge (synchronous reset). The result of operands applied before edge $k$ is therefore valid after edge $k+1$: a two-edge latency, identical to the transistor-level design.
+
+\subsection{SIMD-reconfigurable 8-bit adder (\texttt{simd\_add8})}
+Two \texttt{cla4\_core} instances share one register rank. CLA$_0$ takes the registered $C_{in,0}$; CLA$_1$ takes the gated carry \emph{in the same cycle}, exactly as in Part~II:
+\begin{verbatim}
+// carry-gating cell
+wire cin1 = c4_d & ~mode_q;
+// ports: a, b, cin, s, cout
+cla4_core u_cla0 (a_q[3:0], b_q[3:0],
+                  cin0_q, s_lo, c4_d);
+cla4_core u_cla1 (a_q[7:4], b_q[7:4],
+                  cin1,   s_hi, c8_d);
+\end{verbatim}
+The outputs are $\mathrm{sum}[7:0]$, $c_4$ (the carry out of bit 3, i.e.\ the low-half carry in mode 1) and $c_{out}=C_8$. \texttt{SIMD\_MODE} is registered together with the operands, because it belongs to the operation like an opcode bit. It may therefore change on any cycle, which is the RTL equivalent of the Part~II rule that the mode must be stable during evaluation.
+
+\section{Verification and Test Vectors (Part III-Q2)}
+\subsection{Testbench structure}
+Both testbenches (Icarus Verilog 12, waveforms in GTKWave) are self-checking:
+\begin{itemize}
+  \item \textbf{Stimulus.} Inputs change on the \emph{falling} clock edge ($T=10\,$ns), half a period away from the capturing edge, so there are no races.
+  \item \textbf{Reference model.} An independent arithmetic model ($A+B+C$ with the Verilog \texttt{+} operator, and for mode 1 two separate 4-bit additions) gives the expected result for every vector.
+  \item \textbf{Latency-aware checker.} Expected values enter a small pipeline, and every output is compared with the vector applied two cycles earlier; mismatches are printed with time and values, and a summary is printed per test.
+  \item \textbf{Annotation signals.} The VCD contains the test name and a description of each vector as ASCII strings (\texttt{test}, \texttt{note}), the expected value aligned with the outputs (\texttt{exp\_val}), the packed result (\texttt{got\_val}), a pass flag \texttt{ok} and the running error count, so every waveform documents itself.
+\end{itemize}
+
+\subsection{Test vectors: 4-bit CLA}
+\begin{table}[!htbp]
+\centering
+\caption{Test vectors for the registered 4-bit CLA.}
+\label{tab:p3_tv4}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}l L c@{}}
+\toprule
+Test & Vectors and purpose & No.\\
+\midrule
+T1 & $A=15$, $B=0$, $C_0$ toggling: handout critical vector, every sum bit and $C_4$ flip & 8\\
+T2 & $A=15$, $B:0\leftrightarrow1$, $C_0=0$: generate ripple $g_0\to G_{1:0}\to G_{2:0}\to C_3$ (true critical path) & 8\\
+T3 & All $16\times16\times2$ combinations, $j=0\ldots511$: $C_0=\lfloor j/256\rfloor$, $A=\lfloor j/16\rfloor\bmod16$, $B=j\bmod16$ (same order as the SPICE test) & 512\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Test vectors: SIMD 8-bit adder}
+The SIMD adder is checked in both modes, across mode changes, and exhaustively (Table~\ref{tab:p3_tv8}). The directed operands (Table~\ref{tab:p3_dir}) are chosen so that the carry must cross the bit-3/bit-4 boundary in mode 0 and must be blocked in mode 1. They cover generated and propagated carries, the carry-in, carries confined to one half, and the extremes.
+
+\begin{table}[!htbp]
+\centering
+\caption{Test plan of the SIMD adder (all checked automatically).}
+\label{tab:p3_tv8}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}l L r@{}}
+\toprule
+Test & Vectors and purpose & No.\\
+\midrule
+D0 & Directed operands of Table~\ref{tab:p3_dir}, mode 0: carry crosses the boundary & 14\\
+D1 & The same operands, mode 1: isolation of the halves & 14\\
+MS & \texttt{FF+01} and \texttt{0F+01} with the mode toggled every cycle & 12\\
+EX0 & Exhaustive mode 0: all $2^{17}$ $\{A,B,C_{in,0}\}$ & 131\,072\\
+EX1 & Exhaustive mode 1: all $2^{17}$ $\{A,B,C_{in,0}\}$ & 131\,072\\
+RND & Random operands \emph{and} random mode every cycle (seed = roll number) & 5\,000\\
+\midrule
+ & Total & 267\,184\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Directed vectors and expected results, written as sum (hex) / $c_4$ / $c_{out}$.}
+\label{tab:p3_dir}
+\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\columnwidth}{@{}l L c c@{}}
+\toprule
+$A+B(+C)$ & Purpose & Mode 0 & Mode 1\\
+\midrule
+0F+01 & carry 3$\to$4 & 10 / 1 / 0 & 00 / 1 / 0\\
+FF+01 & ripple through all bits & 00 / 1 / 1 & F0 / 1 / 0\\
+FF+00+1 & handout vector & 00 / 1 / 1 & F0 / 1 / 0\\
+FF+00 & handout vector & FF / 0 / 0 & FF / 0 / 0\\
+7F+01 & carry into bit 7 & 80 / 1 / 0 & 70 / 1 / 0\\
+80+80 & carry out only & 00 / 0 / 1 & 00 / 0 / 1\\
+FF+FF+1 & maximum & FF / 1 / 1 & EF / 1 / 1\\
+08+08 & generate at bit 3 & 10 / 1 / 0 & 00 / 1 / 0\\
+0F+00+1 & carry-in ripple & 10 / 1 / 0 & 00 / 1 / 0\\
+F0+10 & high half only & 00 / 0 / 1 & 00 / 0 / 1\\
+AA+55+1 & propagate chain & 00 / 1 / 1 & F0 / 1 / 0\\
+29+97 & generate ripple & C0 / 1 / 0 & B0 / 1 / 0\\
+00+00 & zero & 00 / 0 / 0 & 00 / 0 / 0\\
+12+34+1 & no carry & 47 / 0 / 0 & 47 / 0 / 0\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Sensitivity of the testbench}
+To show that the testbench actually detects faults, two deliberate bugs were inserted and simulated:
+\begin{itemize}
+  \item \textbf{Gating cell removed} (\texttt{cin1 = c4\_d}): the mode-0 tests still pass, but D1 reports 9 errors, MS 6 and EX1 65\,536, i.e.\ every mode-1 vector whose low half generates a carry.
+  \item \textbf{$C_3$ without the carry-in term} (\texttt{c3 = G20}): the 4-bit test reports 36 errors out of 528.
+\end{itemize}
+With the correct RTL both testbenches report 0 errors.
+
+\section{Simulation Results (Part III-Q3)}
+\subsection{4-bit CLA}
+All 528 checks (T1, T2 and the 512 exhaustive vectors) pass (Fig.~\ref{fig:p3_term4}). In Fig.~\ref{fig:p3_cla4_t} the handout vector makes $\{C_4,S\}$ alternate between 15 and 16 (every sum bit flips), and the generate ripple ($B: 0\to1$) gives 16 through $g_0\to G_{1:0}\to G_{2:0}\to C_3$. Each result appears two rising edges after its inputs. Figs.~\ref{fig:p3_cla4_ex} and \ref{fig:p3_cla4_end} show the beginning and the end of the exhaustive sweep: \texttt{got\_val} follows \texttt{exp\_val} vector by vector, \texttt{ok} stays high and \texttt{errors} stays 0.
+
+\begin{figure*}[!t]
+  \centering
+  \img[0.92\textwidth]{figs/Part3}{p3_cla4_handout_ripple.jpg}{6cm}{GTKWave: cla4 T1 and T2}
+  \caption{RTL simulation of the registered 4-bit CLA (decimal radix): T1, handout vector $A=15$, $B=0$, $C_0$ toggling; T2, generate ripple $B:0\leftrightarrow1$. Annotations give the expected $\{C_4,S\}$; \texttt{exp\_val}, \texttt{got\_val}, \texttt{ok} and \texttt{errors} are generated by the self-checking testbench.}
+  \label{fig:p3_cla4_t}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \img[0.92\textwidth]{figs/Part3}{p3_cla4_exhaustive.jpg}{6cm}{GTKWave: start of exhaustive test}\\[4pt]
+  \caption{Start of the exhaustive 512-vector test of the 4-bit CLA: $B$ counts with $A=0$ and then $A=1$; the registered sum follows two edges later.}
+  \label{fig:p3_cla4_ex}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \img[0.92\textwidth]{figs/Part3}{p3_cla4_exhaustive_end.jpg}{6cm}{GTKWave: end of exhaustive test}
+  \caption{End of the exhaustive test ($C_0=1$, $A=15$): results 16--31, \texttt{errors}$\,=0$ after all 528 checks.}
+  \label{fig:p3_cla4_end}
+\end{figure*}
+
+\begin{figure}[!htbp]
+  \centering
+  \img[\linewidth]{figs/Part3}{p3_cla4_terminal.jpg}{1.6cm}{terminal: tb\_cla4 PASS}
+  \caption{Console output of \texttt{tb\_cla4}: 528 checks, 0 errors.}
+  \label{fig:p3_term4}
+\end{figure}
+
+\subsection{SIMD-reconfigurable 8-bit adder}
+The summary of Fig.~\ref{fig:p3_term8} reports 0 errors in all six tests, 267\,184 checked vectors in total. Every possible input is verified in both modes, so the RTL is exhaustively correct.
+
+\begin{figure}[!htbp]
+  \centering
+  \img[\linewidth]{figs/Part3}{p3_simd_terminal.jpg}{3cm}{terminal: tb\_simd\_add8 PASS}
+  \caption{Console summary of \texttt{tb\_simd\_add8}: 267\,184 vectors, 0 errors.}
+  \label{fig:p3_term8}
+\end{figure}
+
+\textbf{Mode 0} (Fig.~\ref{fig:p3_m0}). The carry crosses from CLA$_0$ to CLA$_1$: \texttt{0F+01} gives sum \texttt{10} with $c_4=1$; \texttt{FF+01} gives sum \texttt{00} with $c_4=c_{out}=1$; \texttt{29+97} generates in the low half and gives \texttt{C0}. The internal trace \texttt{cin1} follows \texttt{c4\_d}.
+
+\textbf{Mode 1} (Fig.~\ref{fig:p3_m1}). With the same operands, \texttt{mode\_q}$\,=1$ forces \texttt{cin1}$\,=0$ even when \texttt{c4\_d}$\,=1$. \texttt{FF+01} gives \texttt{F0} ($c_4=1$, $c_{out}=0$), and \texttt{FF+FF+1} gives \texttt{EF} ($\mathtt{F}+\mathtt{F}+1=\mathtt{1F}$ in the low half and $\mathtt{F}+\mathtt{F}=\mathtt{1E}$ in the high half). The two halves are independent.
+
+\textbf{Mode switching} (Fig.~\ref{fig:p3_ms}). With the mode toggled every cycle, consecutive results alternate between the 8-bit and the dual 4-bit interpretation of the same operands, with no wrong result at any switch. This confirms that the registered mode travels with its operands. Fig.~\ref{fig:p3_rnd} shows random operands and random modes.
+
+\begin{figure*}[!t]
+  \centering
+  \img[0.92\textwidth]{figs/Part3}{p3_simd_mode0.jpg}{7cm}{GTKWave: SIMD mode 0}
+  \caption{SIMD adder, mode 0 (8-bit), directed vectors D0 (hex radix). \texttt{note} names each vector; \texttt{c4\_d} and \texttt{cin1} show the inter-block carry; \texttt{exp\_val}/\texttt{got\_val} are $\{c_{out},c_4,\mathrm{sum}\}$.}
+  \label{fig:p3_m0}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \img[0.92\textwidth]{figs/Part3}{p3_simd_mode1.jpg}{7cm}{GTKWave: SIMD mode 1}
+  \caption{SIMD adder, mode 1 (dual 4-bit), the same operands (D1): \texttt{cin1} stays 0 although \texttt{c4\_d} rises, so no carry crosses into the upper half.}
+  \label{fig:p3_m1}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \img[0.92\textwidth]{figs/Part3}{p3_simd_switch.jpg}{7cm}{GTKWave: mode switching}
+  \caption{Mode toggled every cycle with fixed operands (\texttt{FF+01}, then \texttt{0F+01}): results alternate between the 8-bit and the dual 4-bit sums.}
+  \label{fig:p3_ms}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \img[0.92\textwidth]{figs/Part3}{p3_simd_random.jpg}{7cm}{GTKWave: random vectors}
+  \caption{First random vectors with random mode: \texttt{got\_val} equals \texttt{exp\_val} on every cycle.}
+  \label{fig:p3_rnd}
+\end{figure*}
+
+\subsection{Relation to the transistor-level design}
+The RTL has the same structure as the circuits of Parts~I and~II (same group terms, carry-in at the last level, gating cell between the CLAs) and the same two-edge latency, and its truth table has now been proven over the complete input space. The transistor-level designs were verified on the same directed boundary vectors and on the same 512-vector order for the 4-bit CLA; the RTL serves as the golden reference for those vector sets. Timing is not modelled at this level: the delays and $f_{\max}$ are those of the SPICE simulations.

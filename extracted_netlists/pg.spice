@@ -1,0 +1,75 @@
+M1000 b a p vdd pfet w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=1.296p ps=5.04u
+M1001 vdd b P/a_11_29# vdd pfet w=1.8u l=0.18u
++  ad=6.804p pd=31.68u as=0.972p ps=4.68u
+M1002 p b a vdd pfet w=1.8u l=0.18u
++  ad=0p pd=0u as=1.944p ps=5.76u
+M1003 P/a_11_29# a p Gnd nfet w=0.9u l=0.18u
++  ad=1.296p pd=4.68u as=0.648p ps=3.24u
+M1004 gnd b P/a_11_29# Gnd nfet w=0.9u l=0.18u
++  ad=3.402p pd=19.08u as=0p ps=0u
+M1005 p P/a_11_29# a Gnd nfet w=0.9u l=0.18u
++  ad=0p pd=0u as=0.972p ps=3.96u
+M1006 t T/a_11_14# gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.486p pd=2.88u as=0p ps=0u
+M1007 T/a_11_14# a gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.648p pd=3.24u as=0p ps=0u
+M1008 T/a_11_64# a vdd vdd pfet w=3.6u l=0.18u
++  ad=2.592p pd=8.64u as=0p ps=0u
+M1009 t T/a_11_14# vdd vdd pfet w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0p ps=0u
+M1010 gnd b T/a_11_14# Gnd nfet w=0.9u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1011 T/a_11_14# b T/a_11_64# vdd pfet w=3.6u l=0.18u
++  ad=1.944p pd=8.28u as=0p ps=0u
+M1012 g G/a_11_84# gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.486p pd=2.88u as=0p ps=0u
+M1013 vdd b G/a_11_84# vdd pfet w=1.8u l=0.18u
++  ad=0p pd=0u as=1.296p ps=5.04u
+M1014 G/a_11_14# a gnd Gnd nfet w=1.8u l=0.18u
++  ad=1.296p pd=5.04u as=0p ps=0u
+M1015 g G/a_11_84# vdd vdd pfet w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0p ps=0u
+M1016 G/a_11_84# b G/a_11_14# Gnd nfet w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0p ps=0u
+M1017 G/a_11_84# a vdd vdd pfet w=1.8u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 t gnd 0.10fF
+C1 P/a_11_29# vdd 0.25fF
+C2 gnd g 0.16fF
+C3 P/a_11_29# a 0.12fF
+C4 gnd T/a_11_14# 0.16fF
+C5 p b 0.55fF
+C6 t T/a_11_14# 0.03fF
+C7 p vdd 0.55fF
+C8 t b 0.11fF
+C9 b g 0.11fF
+C10 t vdd 0.78fF
+C11 p a 0.10fF
+C12 vdd g 1.21fF
+C13 T/a_11_14# b 0.17fF
+C14 a gnd 0.03fF
+C15 t a 0.89fF
+C16 a g 0.34fF
+C17 T/a_11_14# vdd 0.40fF
+C18 gnd G/a_11_84# 0.10fF
+C19 b vdd 2.27fF
+C20 G/a_11_84# g 0.03fF
+C21 P/a_11_29# p 0.29fF
+C22 T/a_11_64# b 0.05fF
+C23 a b 0.94fF
+C24 P/a_11_29# gnd 0.03fF
+C25 b G/a_11_84# 0.66fF
+C26 a vdd 2.94fF
+C27 G/a_11_84# vdd 0.59fF
+C28 p gnd 0.03fF
+C29 P/a_11_29# b 0.73fF
+C30 gnd Gnd 1.33fF
+C31 g Gnd 0.32fF
+C32 G/a_11_84# Gnd 0.38fF
+C33 b Gnd 1.14fF
+C34 a Gnd 1.37fF
+C35 vdd Gnd 12.61fF
+C36 T/a_11_14# Gnd 0.42fF
+C37 P/a_11_29# Gnd 0.54fF
+C38 p Gnd 0.19fF

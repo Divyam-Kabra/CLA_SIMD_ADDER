@@ -1,0 +1,193 @@
+\begin{figure*}[t]
+  \centering
+  \resizebox{0.95\textwidth}{!}{\claCircuitDiagram}
+  \caption{Gate-level diagram of the proposed 4-bit CLA: static P/G and
+  group-propagate ($T$) terms feed a three-level footed-domino carry tree
+  (Table~4); $C_0$ enters only at the last level of each carry.}
+  \label{fig:cla_gate}
+\end{figure*}
+
+\begin{table}[h]
+\centering
+\caption{Schematic vs.\ post-layout comparison of building blocks (each
+output drives one $20\lambda/10\lambda$ inverter; 20\,ps input edges).}
+\label{tab:blocks}
+\input{generated/table6}
+\end{table}
+The extracted cells are slower in every case because the junction
+($C_{db}$, $C_{sb}$ from the extracted \texttt{AD/AS/PD/PS}) and
+wiring capacitances are now present at each node.
+Cells with many internal diffusion nodes (XOR2, and the domino cell whose
+dynamic node carries three drain junctions plus the keeper and precharge
+devices) are expected to show the largest relative increase.
+
+\section{Floorplan and Pitches for Magic Layout}
+\begin{figure*}[t]
+  \centering
+  \resizebox{0.9\textwidth}{!}{\claFloorplan}
+  \caption{Floorplan of the registered 4-bit CLA (drawn to scale from the
+  MAGIC placement): one row of abutted $120\lambda$-tall cells per bit slice,
+  each with a metal3 routing channel above it; metal4 spines connect the rows
+  and metal1 straps join the VDD and GND rails.}
+  \label{fig:floorplan}
+\end{figure*}
+
+The layout is organised as four rows, one per bit slice
+(Fig.~\ref{fig:floorplan}). Row $i$ holds, from left to right, the $A_i$ and $B_i$
+input flip-flops, the P/G cells of bit $i$ (AND2 for $g_i$, OR2 for $t_i$, XOR2 for
+$p_i$), the shared carry logic placed next to the bit that uses it (static
+$T$-term AND2 gates and domino cells: $C_1$ with the $C_0$ flip-flop and the
+$4\times$ $\overline{\mathrm{CLK}}$ driver in row 0; $T_{1:0}$, $G_{1:0}$, $C_2$
+in row 1; $T_{3:2}$, $T_{2:0}$, $G_{3:2}$, $G_{2:0}$, $C_3$ in row 2; $T_{3:0}$,
+$G_{3:0}$, $C_4$ and the $C_4$ flip-flop in row 3), and finally the sum XOR, its
+$20\lambda/10\lambda$ load inverter and the $S_i$ output flip-flop. Every cell
+has the same height of $120\lambda$, with the GND rail at the bottom (metal1,
+$0$--$8\lambda$), NMOS devices from $14\lambda$, the n-well from $56\lambda$,
+PMOS devices ending at $104\lambda$ and the VDD rail at the top
+($112$--$120\lambda$), so rails and wells connect by abutment within a row and
+each cell carries its own well and substrate taps. Inside a cell only
+polysilicon and metal1 are used (metal2 only for two local straps in the XOR);
+every cell pin is a $5\lambda\times5\lambda$ metal1--metal2 via. A vertical
+metal2 stub runs from each pin into a routing channel above its row, where each
+net occupies a horizontal metal3 track (left-edge track assignment; 6, 7, 9 and
+7 tracks in channels 0--3). Nets shared between rows (clock, $\overline{\mathrm{CLK}}$,
+$C_0$ and the group terms) run on vertical metal4 spines that drop onto the
+net's metal3 track in each channel. The GND rails of all rows are joined by a
+metal1 strap on the left edge and the VDD rails by a strap on the right edge.
+
+The \emph{vertical pitch} $P_V$ of a regular structure is its height measured
+rail-centre to rail-centre (the common cell height of $120\lambda$), and the \emph{horizontal pitch}
+$P_H$ is the centre-to-centre spacing of repeated instances, i.e.\ the cell width
+when identical cells abut side by side. The values in Table~\ref{tab:pitch} were read from the MAGIC
+bounding boxes.
+
+\begin{table}[h]
+\centering
+\caption{Horizontal and vertical pitches of the regular structures
+($\lambda = 0.09\,\mu$m).}
+\label{tab:pitch}
+\input{generated/table7}
+\end{table}
+
+\section{Complete Circuit Magic Layout and Post-Layout Comparison}
+Fig.~19 shows the complete DRC-clean MAGIC layout of the registered 4-bit CLA.
+Its bounding box is $\layW\,\lambda \times \layH\,\lambda$
+($\layWum\,\mu\mathrm{m} \times \layHum\,\mu\mathrm{m}$), giving a total area of
+$\layArea\,\mu\mathrm{m}^2$. All probe nets (\texttt{c0q}, \texttt{s0}--\texttt{s3},
+\texttt{c4}) and the I/O pins are labelled in the top cell so that they keep
+their names in the flat extracted netlist.
+
+The layout is extracted with
+\begin{verbatim}
+extract all
+ext2spice hierarchy off
+ext2spice scale off
+ext2spice cthresh 0
+ext2spice -o cla4_top.spice
+\end{verbatim}
+and the MAGIC device names \texttt{nfet}/\texttt{pfet} are mapped to the
+\texttt{CMOSN}/\texttt{CMOSP} models. The extracted netlist is simulated with
+exactly the stimulus of Section~VII (same clock, edges, 512-vector set and load
+inverters), so the only difference between the two columns of
+Table~\ref{tab:prepost} is the extracted parasitics.
+
+\begin{table}[h]
+\centering
+\caption{Comparison of pre-layout and post-layout simulation results.}
+\label{tab:prepost}
+\resizebox{\columnwidth}{!}{\input{generated/table8}}
+\end{table}
+
+Post-layout, the worst-case delay grows from $\tpdPre$\,ps to $\tpdPost$\,ps
+because every node now carries its junction and wiring capacitance
+($t_{pd} \propto R_{eq} C_L$). The extra capacitance also raises the charge
+switched per cycle ($E \propto C_{eff}V_{DD}^2$); note that $P_{avg}$ in
+Table~\ref{tab:prepost} is measured at each netlist's own verified $f_{\max}$
+($\PavgPre$\,mW pre-layout vs.\ $\PavgPost$\,mW post-layout), so it combines
+the higher energy per cycle with the lower post-layout clock rate. The peak supply current changes from $\IpkPre$\,mA to
+$\IpkPost$\,mA.
+
+\section{Post-Layout Critical Path Delay and Maximum Clock Frequency}
+\subsection{Critical Path Delay Analysis (Question 9)}
+
+\paragraph{Measurement reference in a domino datapath.}
+In this design $C_0$ is captured by its TSPC flip-flop on the rising CLK edge,
+i.e.\ at the start of the precharge phase. While CLK is high all domino outputs
+are held low, so a $C_0$ change can only propagate through the carry network
+once evaluation starts at the falling CLK edge. Measuring from the $C_0$
+transition itself would therefore add the clock-high waiting time
+($\approx T/2$), which depends on the clock period and is not a circuit delay
+(it is still printed as \texttt{tc0ref\_*} in the log for reference). The
+delays in Table~\ref{tab:crit} are therefore measured from the 50\%\,$V_{DD}$
+point of the event that actually launches each output:
+\begin{itemize}
+\item $C_0: 0\!\to\!1$ --- $S_0$ (static XOR) from the flopped $C_0$;
+      $S_1$--$S_3$ (falling) and $C_4$ (rising) from the falling CLK edge
+      (start of evaluation);
+\item $C_0: 1\!\to\!0$ --- $S_0$ from the flopped $C_0$; $S_1$--$S_3$ (rising)
+      and $C_4$ (falling) from the rising CLK edge (precharge resets the carries).
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Post-layout propagation delays for $A=1111_2$, $B=0000_2$,
+$C_0$ toggling $0\leftrightarrow1$.}
+\label{tab:crit}
+\input{generated/table9}
+\end{table}
+
+\paragraph{True critical path of the factored network.}
+Because $C_0$ enters each carry only at the last domino level (Eq.~5), the
+handout vector exercises one domino gate plus one XOR. The longest path of the
+factored structure is instead the generate ripple $g_0 \to G_{1:0} \to G_{2:0}
+\to C_3 \to S_3$ through all three domino levels, excited by
+$A=1111_2$, $B: 0000_2 \to 0001_2$, $C_0=0$. Its post-layout delay is
+$\tgenPost$\,ps (pre-layout $\tgenPre$\,ps). This path, and not the $C_0$ path,
+sets the evaluation-phase requirement, and it is included in the 512-vector
+frequency verification below.
+
+\subsection{Maximum Clock Frequency (Question 10)}
+Using the handout definition with the post-layout values
+$t_{pd,\max} = \tpdPost$\,ps, $t_{setup} = \tsuPost$\,ps and
+$t_{hold} = \tholdPost$\,ps (a negative hold time is taken as 0):
+\begin{equation}
+f_{\max} = \frac{1}{t_{pd,\max} + t_{setup} + t_{hold}} = \fFormPost~\mathrm{GHz}.
+\end{equation}
+The conventional register-to-register constraint, which also includes the
+launching flip-flop delay and the longest (generate-ripple) path,
+$T \geq t_{CQ} + t_{comb,\max} + t_{setup}$, gives $\fConvPost$\,GHz.
+
+Both expressions treat the adder as a single combinational block. In the
+domino implementation the work is split between the two clock phases: the
+input flip-flops, P/G and $T$ terms must settle while CLK is high, and the
+carry evaluation plus the sum XOR must finish, including the output
+flip-flop setup time, while CLK is low. With a 50\% duty cycle the
+achievable period is therefore set by the slower half-cycle. The
+\emph{verified} $f_{\max}$ was found by bisection on the clock period, with
+the extracted netlist simulated at each trial period with the full set of
+512 input combinations and every captured output checked against $A+B+C_0$.
+The highest passing frequency is $\fVerPost$\,GHz (pre-layout
+$\fVerPre$\,GHz). Fig.~23 shows correct operation at this frequency, and
+Fig.~24 shows the first wrong captures when the period is reduced further.
+All power figures are reported at this verified frequency.
+
+\section{Post-Layout Power and PDP Analysis}
+The supply current of the extracted netlist was integrated over ten clock
+cycles at $\fVerPost$\,GHz while the inputs repeat the worst-case activity
+pattern ($A=1111_2$, $B=0000_2$, $C_0$ toggling every cycle, so every carry,
+sum and output flip-flop switches each cycle). The power delivered by the
+clock source to the flip-flop and clock-inverter gates is reported separately
+($\PclkPost$\,mW) because it is not drawn from the VDD pin. The result is
+$P_{avg} = \PavgPost$\,mW, and
+\begin{equation}
+\mathrm{PDP} = P_{avg}\, t_{pd,\max} = \PavgPost\,\mathrm{mW} \times
+\tpdPost\,\mathrm{ps} = \PDPPost\,\mathrm{fJ},
+\end{equation}
+with $\mathrm{EDP} = \EDPPost$\,fJ$\cdot$ps (mW$\times$ps $=$ fJ).
+
+\begin{table}[h]
+\centering
+\caption{Post-layout power and energy-efficiency metrics.}
+\label{tab:power}
+\input{generated/table10}
+\end{table}

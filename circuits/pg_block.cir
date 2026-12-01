@@ -1,0 +1,70 @@
+pg_block
+.include "../models/TSMC_180nm.txt"
+
+.param VDD=1.8
+.param LAMBDA=0.09u
+.param WN={20*LAMBDA}
+.param WP={2*WN}
+
+.global vdd
+VDD vdd 0 DC 1.8
+
+VA a 0 PULSE(0 1.8 10n 10p 10p 20n 40n)
+VB b 0 PULSE(0 1.8 10n 10p 10p 40n 80n)
+
+.subckt INV out in
+MP out in vdd vdd CMOSP W={WP} L={2*LAMBDA}
+MN out in 0 0 CMOSN W={WN} L={2*LAMBDA}
+.ends INV
+
+.subckt XOR2 out a b
+XIA an a INV
+XIB bn b INV
+
+MP1 n1 a vdd vdd CMOSP W={2*WP} L={2*LAMBDA}
+MP2 out bn n1 vdd CMOSP W={2*WP} L={2*LAMBDA}
+MP3 n2 an vdd vdd CMOSP W={2*WP} L={2*LAMBDA}
+MP4 out b n2 vdd CMOSP W={2*WP} L={2*LAMBDA}
+
+MN1 out a n3 0 CMOSN W={2*WN} L={2*LAMBDA}
+MN2 n3 b 0 0 CMOSN W={2*WN} L={2*LAMBDA}
+MN3 out an n4 0 CMOSN W={2*WN} L={2*LAMBDA}
+MN4 n4 bn 0 0 CMOSN W={2*WN} L={2*LAMBDA}
+.ends XOR2
+
+.subckt AND2 out a b
+MP1 n1 a vdd vdd CMOSP W={WP} L={2*LAMBDA}
+MP2 n1 b vdd vdd CMOSP W={WP} L={2*LAMBDA}
+MN1 n1 a n2 0 CMOSN W={2*WN} L={2*LAMBDA}
+MN2 n2 b 0 0 CMOSN W={2*WN} L={2*LAMBDA}
+XINV out n1 INV
+.ends AND2
+
+XOR0 P0 a b XOR2
+XOR1 P1 a b XOR2
+XOR2 P2 a b XOR2
+XOR3 P3 a b XOR2
+
+XAND0 G0 a b AND2
+XAND1 G1 a b AND2
+XAND2 G2 a b AND2
+XAND3 G3 a b AND2
+
+CLOAD0 P0 0 10f
+CLOAD1 P1 0 10f
+CLOAD2 P2 0 10f
+CLOAD3 P3 0 10f
+
+CLOAD4 G0 0 10f
+CLOAD5 G1 0 10f
+CLOAD6 G2 0 10f
+CLOAD7 G3 0 10f
+
+.tran 10p 160n
+
+.control
+run
+plot v(a)+6 v(b)+4 v(P0)+2 v(G0)
+.endc
+
+.end

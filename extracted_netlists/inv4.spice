@@ -1,0 +1,16 @@
+M1000 out in gnd Gnd nfet w=1.8u l=0.18u
++  ad=1.296p pd=5.04u as=1.944p ps=9.36u
+M1001 out in vdd vdd pfet w=3.6u l=0.18u
++  ad=2.592p pd=8.64u as=3.888p ps=16.56u
+M1002 gnd in out Gnd nfet w=1.8u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1003 vdd in out vdd pfet w=3.6u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 in out 0.18fF
+C1 vdd in 0.15fF
+C2 vdd out 0.60fF
+C3 gnd out 0.30fF
+C4 gnd Gnd 0.09fF
+C5 out Gnd 0.10fF
+C6 in Gnd 0.33fF
+C7 vdd Gnd 2.60fF

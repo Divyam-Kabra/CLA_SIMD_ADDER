@@ -1,0 +1,4 @@
+*.sp    linguist-detectable=false
+*.cir   linguist-detectable=false
+*.spice linguist-detectable=false
+*.ps    linguist-generated

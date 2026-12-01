@@ -1,0 +1,35 @@
+M1000 modeb mode gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.486p pd=2.88u as=1.944p ps=10.44u
+M1001 modeb mode vdd vdd pfet w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=3.888p ps=18.72u
+M1002 cin1 GA/a_11_84# gnd Gnd nfet w=0.9u l=0.18u
++  ad=0.486p pd=2.88u as=0p ps=0u
+M1003 vdd modeb GA/a_11_84# vdd pfet w=1.8u l=0.18u
++  ad=0p pd=0u as=1.296p ps=5.04u
+M1004 GA/a_11_14# c4 gnd Gnd nfet w=1.8u l=0.18u
++  ad=1.296p pd=5.04u as=0p ps=0u
+M1005 cin1 GA/a_11_84# vdd vdd pfet w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0p ps=0u
+M1006 GA/a_11_84# modeb GA/a_11_14# Gnd nfet w=1.8u l=0.18u
++  ad=0.972p pd=4.68u as=0p ps=0u
+M1007 GA/a_11_84# c4 vdd vdd pfet w=1.8u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 GA/a_11_84# cin1 0.03fF
+C1 mode vdd 1.08fF
+C2 GA/a_11_84# modeb 0.66fF
+C3 modeb c4 0.57fF
+C4 vdd cin1 0.93fF
+C5 GA/a_11_84# vdd 0.59fF
+C6 modeb vdd 1.59fF
+C7 vdd c4 1.07fF
+C8 gnd cin1 0.10fF
+C9 modeb mode 0.26fF
+C10 GA/a_11_84# gnd 0.10fF
+C11 modeb gnd 0.23fF
+C12 cin1 Gnd 0.32fF
+C13 GA/a_11_84# Gnd 0.38fF
+C14 c4 Gnd 0.55fF
+C15 gnd Gnd 0.63fF
+C16 modeb Gnd 0.57fF
+C17 mode Gnd 0.64fF
+C18 vdd Gnd 5.93fF

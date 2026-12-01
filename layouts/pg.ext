@@ -1,0 +1,92 @@
+timestamp 1793811813
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use and2 G 1 0 0 0 1 0
+use or2 T 1 0 50 0 1 0
+use xor2 P 1 0 100 0 1 0
+node "p" 1 683.397 119 73 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 320 138 25 20 0 0 0 0 0 0
+node "t" 2 1109.36 93 53 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 510 214 25 20 0 0 0 0 0 0
+node "a" 6 2518.31 3 53 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1140 486 525 220 0 0 0 0 0 0
+node "b" 7 2983.81 14 53 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1330 562 675 280 0 0 0 0 0 0
+node "g" 2 1109.36 43 53 m2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 510 214 25 20 0 0 0 0 0 0
+node "gnd" 2 722.899 0 0 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1248 328 0 0 0 0 0 0 0 0 0 0
+node "vdd" 2 722.899 0 112 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1248 328 0 0 0 0 0 0 0 0 0 0
+cap "b" "g" 106.02
+cap "t" "vdd" 143.028
+cap "t" "a" 227.727
+cap "vdd" "a" 429.084
+cap "vdd" "p" 143.028
+cap "g" "vdd" 143.028
+cap "b" "t" 106.02
+cap "b" "vdd" 429.084
+cap "g" "a" 261.135
+cap "b" "a" 694.26
+cap "b" "p" 11.925
+subcap "t" -947.585
+subcap "a" -2205.65
+subcap "b" -2726.61
+subcap "g" -901.99
+subcap "gnd" -137.426
+cap "G/out" "T/vdd" 247.428
+cap "T/b" "T/a" 3.48
+cap "G/out" "T/a" 79.17
+cap "T/b" "T/a_11_64#" 41.256
+cap "P/vdd" "T/b" 3.8475
+cap "G/vdd" "G/a" 128.461
+cap "G/out" "P/vdd" 382.612
+cap "G/b" "G/a" -1.42109e-14
+cap "T/a" "T/vdd" 263.837
+cap "T/out" "P/a" 299.889
+cap "P/vdd" "T/out" 135.72
+cap "G/out" "G/gnd" 68.73
+cap "G/b" "P/vdd" 64.2042
+cap "P/vdd" "G/a" 397.386
+cap "P/vdd" "T/a" 240.287
+cap "G/b" "G/a_11_84#" 431.015
+subcap "p" -591.904
+subcap "t" -867.761
+cap "P/vdd" "T/out" 215.572
+cap "P/a" "P/vdd" 194.833
+cap "P/vdd" "P/out" 111.313
+cap "P/vdd" "P/b" 132.988
+cap "P/vdd" "P/b" 185.878
+cap "P/a" "T/out" 330.035
+cap "G/out" "G/vdd" 27.492
+cap "T/b" "b" 5.292
+cap "t" "G/vdd" 54.7272
+cap "g" "G/vdd" 156.01
+cap "G/a_11_84#" "b" 60.2684
+cap "G/vdd" "a" 414.59
+cap "b" "G/b" 5.292
+cap "T/a_11_64#" "b" 4.584
+cap "P/a" "T/out" 13.746
+cap "t" "T/out" 46.6192
+cap "g" "G/out" 46.6192
+cap "G/vdd" "b" 237.708
+cap "t" "T/out" -21.664
+cap "T/vdd" "b" 193.475
+cap "b" "P/b" 6.496
+cap "T/vdd" "a" 155.394
+cap "t" "T/vdd" -20.5776
+cap "p" "T/vdd" 134.514
+cap "P/a" "T/out" 13.746
+cap "P/out" "p" 48.7392
+cap "P/a" "a" 47.2352
+merge "P/gnd" "T/gnd" -747.382 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1224 -360 0 0 0 0 0 0 0 0 0 0
+merge "T/gnd" "G/gnd"
+merge "G/gnd" "gnd"
+merge "P/out" "p" -648.382 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -170 -83 -10 -14 0 0 0 0 0 0
+merge "P/vdd" "T/vdd" -1013.6 0 0 0 0 -288 -132 0 0 0 0 0 0 0 0 -1224 -360 0 0 0 0 0 0 0 0 0 0
+merge "T/vdd" "G/vdd"
+merge "G/vdd" "vdd"
+merge "T/out" "t" -882.499 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -242 -101 -8 -10 0 0 0 0 0 0
+merge "P/a" "T/a" -2439.86 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -318 -261 -462 -217 0 0 0 0 0 0
+merge "T/a" "G/a"
+merge "G/a" "a"
+merge "P/b" "T/b" -2809.65 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -630 -297 -415 -171 0 0 0 0 0 0
+merge "T/b" "G/b"
+merge "G/b" "b"
+merge "G/out" "g" -1047.78 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -260 -119 -10 -14 0 0 0 0 0 0

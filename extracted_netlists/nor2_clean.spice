@@ -1,0 +1,19 @@
+M1000 out a gnd Gnd CMOSN w=0.9u l=0.18u
++  ad=0.648p pd=3.24u as=0.972p ps=5.76u
+M1001 a_11_64# a vdd vdd CMOSP w=3.6u l=0.18u
++  ad=2.592p pd=8.64u as=1.944p ps=8.28u
+M1002 gnd b out Gnd CMOSN w=0.9u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1003 out b a_11_64# vdd CMOSP w=3.6u l=0.18u
++  ad=1.944p pd=8.28u as=0p ps=0u
+C0 b a 0.06fF
+C1 b vdd 0.13fF
+C2 out vdd 0.07fF
+C3 vdd a 0.15fF
+C4 gnd out 0.16fF
+C5 b out 0.17fF
+C6 gnd Gnd 0.14fF
+C7 out Gnd 0.17fF
+C8 b Gnd 0.28fF
+C9 a Gnd 0.32fF
+C10 vdd Gnd 2.46fF

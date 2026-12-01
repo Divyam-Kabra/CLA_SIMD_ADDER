@@ -1,0 +1,68 @@
+c1_domino
+.include "../models/TSMC_180nm.txt"
+
+.param VDD=1.8
+.param L=0.18u
+.param WN=0.54u
+.param WP=1.08u
+.param WK=0.18u
+
+.global vdd
+VDD vdd 0 DC 1.8
+
+VCLK clk 0 PULSE(0 1.8 5n 10p 10p 10n 20n)
+
+VP0 p0 0 PWL(
++ 0n 0
++ 80n 0
++ 100n 1.8
+)
+
+VG0 g0 0 PWL(
++ 0n 0
++ 40n 0
++ 60n 1.8
++ 80n 1.8
++ 100n 0
++ 140n 1.8
+)
+
+VC0 c0 0 PWL(
++ 0n 0
++ 20n 1.8
++ 40n 0
++ 60n 1.8
++ 80n 0
++ 100n 1.8
++ 120n 0
++ 140n 1.8
+)
+
+.subckt INV out in
+MP out in vdd vdd CMOSP W={WP} L={L}
+MN out in 0 0 CMOSN W={WN} L={L}
+.ends INV
+
+MP_PRE D clk vdd vdd CMOSP W={WP} L={L}
+
+MP_KEEP D C1 vdd vdd CMOSP W={WK} L={L}
+
+MN_G D g0 E 0 CMOSN W={WN} L={L}
+
+MN_P D p0 N 0 CMOSN W={WN} L={L}
+MN_C N c0 E 0 CMOSN W={WN} L={L}
+
+MN_F E clk 0 0 CMOSN W={WN} L={L}
+
+XINV C1 D INV
+
+CLOAD C1 0 10f
+
+.tran 10p 160n
+
+.control
+run
+plot v(clk)+6 v(p0)+4 v(g0)+2 v(c0) v(C1)-2
+.endc
+
+.end

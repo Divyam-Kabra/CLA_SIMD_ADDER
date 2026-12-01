@@ -1,0 +1,16 @@
+\begin{tabular}{lcc}
+\toprule
+Property / Metric & Pre-Layout & Post-Layout \\
+\midrule
+Functional verification (512 vectors) & Pass & Pass \\
+Worst-case delay $t_{pd,\max}$ ($A$=1111, $B$=0000, $C_0$ toggle) (ps) & 294.68 & 437.24 \\
+Generate-ripple delay ($B$: 0000$\to$0001) (ps) & 383.22 & 589.90 \\
+DFF $t_{CQ}$ / $t_{setup}$ / $t_{hold}$ (ps) & 199.77 / 35.35 / 12.89 & 287.18 / 57.91 / 12.89 \\
+$f_{\max}$ (handout formula) (GHz) & 2.916 & 1.968 \\
+$f_{\max}$ (verified by 512-vector simulation) (GHz) & 1.175 & 0.758 \\
+Peak current $I_{peak}$ (mA) & 14.30 & 18.31 \\
+Average power $P_{avg}$ (mW) & 2.032 & 2.046 \\
+PDP (fJ) & 598.79 & 894.51 \\
+Layout area ($\mu$m$^2$) & -- & 6317.6 \\
+\bottomrule
+\end{tabular}

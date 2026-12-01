@@ -1,0 +1,37 @@
+[dumpfile] "../sim/tb_cla4.vcd"
+[size] 1600 900
+[pos] -1 -1
+[sst_width] 1
+[signals_width] 260
+[sst_expanded] 0
+@200
+-Test running
+@820
+tb_cla4.test[95:0]
+@200
+-Clock / inputs (applied at falling edge)
+@28
+tb_cla4.clk
+@24
+tb_cla4.a[3:0]
+tb_cla4.b[3:0]
+@28
+tb_cla4.c0
+@200
+-Registered outputs (2 edges later)
+@24
+tb_cla4.sum[3:0]
+@28
+tb_cla4.c4
+@24
+tb_cla4.got_val[4:0]
+@200
+-Self-check
+@24
+tb_cla4.exp_val[4:0]
+@28
+tb_cla4.ok
+@24
+tb_cla4.errors
+[pattern_trace] 1
+[pattern_trace] 0

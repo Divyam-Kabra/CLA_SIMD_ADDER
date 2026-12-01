@@ -1,0 +1,276 @@
+\section{Part II: SIMD-Reconfigurable 8-bit Adder}
+
+\subsection{Architecture (Q1)}
+The 8-bit adder is built from two instances of the Part~I registered 4-bit CLA
+(Fig.~\ref{fig:simd_block}). CLA$_0$ adds bits 3--0 and is the unchanged
+Part~I circuit (input/output TSPC flip-flops, static P/G, footed-domino carry
+network, 6T XOR sums with 20$\lambda$/10$\lambda$ load inverters). CLA$_1$ adds
+bits 7--4 and differs in one point only: its carry-in is \emph{not}
+registered. It must arrive combinationally from CLA$_0$ in the same evaluate
+phase, otherwise the 8-bit sum would need a second clock cycle. CLA$_1$
+therefore has no $C_0$ flip-flop, and its carry-in drives the $c$ inputs of
+its four domino carry gates and the $b$ input of the bit-4 sum XOR directly.
+
+The control input \texttt{SIMD\_MODE} selects the operation:
+\begin{itemize}
+\item \texttt{SIMD\_MODE}$=0$ (8-bit): $C_{in,1}=C_{out,0}$, so
+  $S_{7:0}=A+B+C_{in,0}$ and $C_{out}=C_8$.
+\item \texttt{SIMD\_MODE}$=1$ (dual 4-bit): $C_{in,1}=0$, so
+  $S_{3:0}=A_{3:0}+B_{3:0}+C_{in,0}$ and $S_{7:4}=A_{7:4}+B_{7:4}$ are
+  independent; $C_4$ and $C_8$ are the two carry-outs.
+\end{itemize}
+Domino timing is preserved because every signal entering CLA$_1$'s domino
+gates is monotonic during evaluation: $C_4$ of CLA$_0$ is a domino output
+(low during precharge, can only rise during evaluation), the gating cell is
+non-inverting, and \texttt{SIMD\_MODE} is a static control that is only
+changed while the clock is high (precharge), never during evaluation.
+The schematic netlist is \texttt{circuits/simd8\_cells.sp} (subcircuits
+\texttt{CGATE}, \texttt{CLA4CIN}, \texttt{SIMD8}, \texttt{BASE8}); the
+SIMD adder has 693 transistors in the schematic and 713 in the layout (same
+fingering as Part~I).
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >=Stealth,
+  blk/.style={draw, thick, rounded corners=2pt, minimum width=2.3cm, minimum height=1.25cm, align=center, fill=blue!6},
+  gt/.style={draw, thick, minimum width=1.25cm, minimum height=0.8cm, align=center, fill=orange!15}]
+\node[blk] (c0) at (0,0) {CLA$_0$\\(Part I, bits 3--0)\\registered $C_{in,0}$};
+\node[blk] (c1) at (0,2.6) {CLA$_1$\\(bits 7--4)\\$C_{in}$ not registered};
+\node[gt]  (g)  at (0,1.3) {$C_4\cdot\overline{\mathrm{MODE}}$};
+\draw[->,thick] (c0.north) -- node[right]{$C_4$} (g.south);
+\draw[->,thick] (g.north) -- node[right]{$C_{in,1}$} (c1.south);
+\draw[<-] (g.west) -- ++(-1.2,0) node[left]{\texttt{SIMD\_MODE}};
+\draw[<-] (c0.west) -- ++(-0.7,0) node[left,align=right]{$A_{3:0},B_{3:0}$\\$C_{in,0}$};
+\draw[<-] (c1.west) -- ++(-0.7,0) node[left]{$A_{7:4},B_{7:4}$};
+\draw[->] (c0.east) -- ++(0.7,0) node[right,align=left]{$S_{3:0}$\\$C_4$ (reg.)};
+\draw[->] (c1.east) -- ++(0.7,0) node[right,align=left]{$S_{7:4}$\\$C_{out}=C_8$};
+\draw[<-] (c0.south) -- ++(0,-0.45) node[below]{CLK};
+\end{tikzpicture}
+\caption{SIMD-reconfigurable 8-bit adder: two registered 4-bit CLAs with a
+carry-gating cell on the inter-block carry. In the baseline 8-bit CLA the
+gating cell is replaced by a wire.}
+\label{fig:simd_block}
+\end{figure}
+
+\subsection{Carry-Gating Cell (Q2)}
+The gating function is $C_{in,1}=C_4\cdot\overline{\texttt{SIMD\_MODE}}$,
+implemented as a unit inverter (20$\lambda$/10$\lambda$) generating
+$\overline{\texttt{MODE}}$ followed by the Part~I static AND2 (NAND2 with
+20$\lambda$ NMOS/PMOS + unit inverter), 8 transistors in total
+(Fig.~\ref{fig:cgate}). A non-inverting static gate was chosen instead of a
+2:1 multiplexer or a transmission gate because (i) its output is fully
+restored (it must drive four domino $c$ inputs, one XOR input and the long
+inter-block wire), (ii) it keeps the carry monotonic for the domino stage of
+CLA$_1$, and (iii) it guarantees a hard logic 0 in mode 1 without a floating
+node. Simulated with its output driving a 20$\lambda$/10$\lambda$ inverter,
+the $C_4\rightarrow C_{in,1}$ delay is 55.87/61.65\,ps
+(t$_{pLH}$/t$_{pHL}$) pre-layout and 88.88/102.99\,ps
+post-layout (Fig.~\ref{fig:cgate_sim}). Its layout (Fig.~\ref{fig:cgate_lay})
+is the Part~I inverter and AND2 cells abutted, 76$\times$146$\lambda$ (6.8$\times$13.1\,\textmu m $=$ 90\,\textmu m$^2$).
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >=Stealth]
+\node[draw, thick, minimum width=0.9cm, minimum height=0.7cm] (inv) at (0,0) {INV};
+\node[draw, thick, minimum width=1.1cm, minimum height=1.0cm, align=center] (nd) at (1.9,0.35) {NAND2\\20/20};
+\node[draw, thick, minimum width=0.9cm, minimum height=0.7cm] (inv2) at (3.5,0.35) {INV};
+\draw[->] (-1.0,0) node[left]{MODE} -- (inv.west);
+\draw[->] (inv.east) -- node[pos=0.3,below,font=\tiny]{$\overline{\mathrm{MODE}}$} (nd.west |- 0,0.1);
+\draw[->] (-1.0,0.7) node[left]{$C_4$} -- (nd.west |- 0,0.7);
+\draw[->] (nd.east) -- (inv2.west);
+\draw[->] (inv2.east) -- ++(0.4,0) node[right]{$C_{in,1}$};
+\end{tikzpicture}
+\caption{Carry-gating cell $C_{in,1}=C_4\cdot\overline{\mathrm{MODE}}$
+(static AND2 + inverter, 8 transistors).}
+\label{fig:cgate}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\img[0.95\linewidth]{Part2}{cgate_layout.png}{3.5cm}{MAGIC layout of cgate}
+\caption{MAGIC layout of the carry-gating cell \texttt{cgate} (inverter +
+AND2, 120$\lambda$ cell height, 0 DRC errors).}
+\label{fig:cgate_lay}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\img[0.95\linewidth]{Part2}{cgate_post.png}{4cm}{cgate post-layout waveform}
+\caption{Post-layout simulation of the gating cell: $C_4$ toggles; while
+MODE$=1$ the output stays at 0 (max 0.008\,V).}
+\label{fig:cgate_sim}
+\end{figure}
+
+\subsection{Layout}
+Both 8-bit layouts (Fig.~\ref{fig:simd_lay}) are produced with the same leaf
+cells and template as Part~I: rows 0--3 hold CLA$_0$ exactly as in the
+Part~I 4-row floorplan, rows 4--7 hold CLA$_1$ with the same bit-sliced order,
+and the gating cell sits in row 4 directly in front of the $C_5$ domino gate,
+so that $C_{in,1}$ is generated next to its first loads. $C_4$ reaches the
+gating cell on a short metal4 spine from row 3; nets shared by several rows
+(clock, $\overline{\mathrm{CLK}}$, group terms, $C_{in,1}$) use metal4
+spines. Each CLA keeps its own $4\times$ clock inverter. The SIMD layout is
+950$\times$1667$\lambda$ (85.5$\times$150.0\,\textmu m $=$ 12828\,\textmu m$^2$), the baseline 950$\times$1658$\lambda$ (85.5$\times$149.2\,\textmu m $=$ 12758\,\textmu m$^2$); both report 0 DRC errors. The
+area overhead of reconfigurability is 69\,\textmu m$^2$ (0.54\,\%).
+
+\begin{figure}[!t]
+\centering
+\img[0.9\linewidth]{Part2}{simd8_layout.png}{8cm}{MAGIC layout of simd8\_top}
+\caption{MAGIC layout of the SIMD-reconfigurable 8-bit adder
+(\texttt{simd8\_top}): CLA$_0$ in the lower four rows, CLA$_1$ in the upper
+four rows, gating cell at the start of row 4.}
+\label{fig:simd_lay}
+\end{figure}
+
+\subsection{Functional Verification}
+A self-checking testbench applies 92 vectors to the extracted SIMD
+layout: directed boundary cases in mode 0 (\texttt{0x0F+0x01},
+\texttt{0xFF+0x01}, \texttt{0x7F+0x01}, \texttt{0xFF+0x00+1},
+\texttt{0xFF+0xFF+1}, \dots), the same operands in mode 1 (isolation: e.g.
+\texttt{0xFF+0x01} gives \texttt{0xF0} with $C_4=1$, $C_8=0$), and 60 random
+vectors with the mode switched every five vectors. The 10-bit result
+(sum, $C_4$, $C_8$) is compared with the expected value inside the ngspice
+control block: 0/92 wrong for the SIMD adder and
+0/77 wrong for the baseline at $T=2092.1$\,ps
+(Fig.~\ref{fig:simd_func}).
+
+\begin{figure}[!t]
+\centering
+\img[0.95\linewidth]{Part2}{simd8_func_post.png}{4.5cm}{functional waveform}\\[2pt]
+\img[0.95\linewidth]{Part2}{simd8_func_post_terminal.png}{2cm}{terminal: RESULT 0 wrong}
+\caption{Post-layout functional test of \texttt{simd8\_top}: decimal buses
+$A{+}600$, $B{+}300$, SUM, $C_{out}$ and MODE, and the self-check result.}
+\label{fig:simd_func}
+\end{figure}
+
+\subsection{Worst-Case Propagation Delay in Both Modes (Q3)}
+The handout vector $A=\texttt{0xFF}$, $B=\texttt{0x00}$, $C_{in,0}$
+toggling $0\rightarrow1$ is applied with every sum bit driving a
+20$\lambda$/10$\lambda$ inverter. As in Part~I, $C_{in,0}$ is registered, so
+the carry wave starts when the domino network enters evaluation: rising
+carries (and falling $S_1$--$S_7$) are timed from the CLK falling edge,
+falling carries/rising sums from the CLK rising edge (precharge), and $S_0$
+from $C_0$ at the flip-flop output.
+
+In mode 0 the carry ripples through one domino level in CLA$_0$
+($C_4=G_{3:0}+T_{3:0}C_0$), the gating cell, and one domino level in CLA$_1$
+($C_7$) before the bit-7 XOR. In mode 1, $C_{in,1}$ is held at 0
+(max 0.041\,V), so $S_7..S_4$ do not switch at all for this vector
+(isolation confirmed) and the worst case is the CLA$_0$ path to $S_3$, i.e.\
+the Part~I delay.
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{Worst-case $t_{pd}$ for $A{=}\texttt{FF}$, $B{=}\texttt{00}$,
+$C_{in,0}$ toggling (ps).}
+\label{tab:simd_tpd}
+\setlength{\tabcolsep}{3pt}\begin{tabular}{lcc}
+\toprule
+ & Pre-layout & Post-layout \\
+\midrule
+SIMD, mode 0: $t_{pd}(S_7)$ & 460.53 & 708.36 \\
+\quad $t_{pHL}$ / $t_{pLH}$ ($S_7$) & 460.53/288.49 & 708.36/421.21 \\
+\quad CLK$\downarrow\!\rightarrow C_4\!\uparrow$ & 156.08 & 226.11 \\
+\quad CLK$\downarrow\!\rightarrow C_{in,1}\!\uparrow$ & 283.75 & 421.49 \\
+\quad CLK$\downarrow\!\rightarrow C_8\!\uparrow$ & 369.48 & 553.96 \\
+SIMD, mode 1: $t_{pd,max}$ & 289.82 & 437.32 \\
+Baseline: $t_{pd}(S_7)$ & 364.16 & 552.76 \\
+\quad CLK$\downarrow\!\rightarrow C_4\!\uparrow$ & 188.86 & 271.17 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\img[0.95\linewidth]{Part2}{simd8_delay_m0_post_terminal.png}{6cm}{mode 0 delay: waveform + terminal}
+\caption{Post-layout critical path in mode 0: CLK, $C_0$, $C_4$, $C_{in,1}$,
+$C_8$ and $S_7$ (offset for clarity) with the measured delays.}
+\label{fig:simd_d0}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\img[0.95\linewidth]{Part2}{simd8_delay_m1_post_terminal.png}{6cm}{mode 1 delay: waveform + terminal}
+\caption{Post-layout, mode 1: $C_4$ rises but $C_{in,1}$ stays at 0 and $S_7$
+remains high; the worst case is the CLA$_0$ path.}
+\label{fig:simd_d1}
+\end{figure}
+
+\subsection{Penalty Analysis (Q4)}
+The baseline direct 8-bit CLA (\texttt{base8\_top}) is the same layout with
+$C_4$ of CLA$_0$ wired straight to CLA$_1$. All three cases are simulated at
+the same clock period $T=2092.1$\,ps (0.478\,GHz), set by the
+slower SIMD adder (smallest passing period 2031.2\,ps for SIMD and
+1714.0\,ps for the baseline, plus a 3\,\% margin), with identical
+input activity ($A=\texttt{0xFF}$, $B=\texttt{0x00}$, $C_{in,0}$ toggling every
+cycle), and $P_{avg}$ is integrated over 10 cycles after 3 settling cycles.
+
+\textbf{(a) Delay penalty.}
+\[
+\Delta t_{pd}=708.36-552.76=155.60\,\text{ps}
+\;\Rightarrow\; 28.15\,\%
+\]
+(pre-layout: 96.37\,ps, 26.47\,\%). The penalty is the AND2
+delay of the gating cell inserted in the only path that crosses the block
+boundary. It is partly offset because CLA$_0$'s $C_4$ is lighter in the SIMD
+version: it drives only its flip-flop and one AND2 input instead of four
+domino gates, one XOR and the inter-block wire
+($C_4\!\uparrow$ 226.11\,ps vs.\ 271.17\,ps in the baseline). Inside the
+adder the gating cell is much slower than in isolation (195.38\,ps
+from $C_4\!\uparrow$ to $C_{in,1}\!\uparrow$ vs.\ 88.88\,ps with a
+single inverter load), because its AND2 now drives the four domino $c$
+inputs and the bit-4 XOR of CLA$_1$ through a metal4 spine across rows 4--7.
+Upsizing the AND2 output inverter would reduce this penalty.
+
+\textbf{(b) Power penalty.}
+\[
+\frac{P_{SIMD,0}-P_{base}}{P_{base}}=
+\frac{2.5401-2.5110}{2.5110}=1.16\,\%
+\]
+(pre-layout 0.95\,\%). The gating cell adds only 8 transistors to
+roughly 700 and switches once per carry transition, so its overhead is small.
+In mode 1 the power drops by 26.95\,\% relative to the
+baseline: with $C_{in,1}=0$ the whole CLA$_1$ carry/sum chain stops toggling
+for this vector, which shows that the gating also removes switching activity
+across the boundary.
+
+\textbf{(c) Energy-delay product.} EDP $=P_{avg}\,t_{pd}^2$ (for mode 1
+$t_{pd}$ is the mode-1 worst case).
+
+\begin{table}[!t]
+\centering\footnotesize
+\caption{Post-layout comparison at $T=2092.1$\,ps.}
+\label{tab:simd_pen}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+ & Baseline & SIMD m0 & SIMD m1 \\
+\midrule
+$t_{pd}$ (ps) & 552.76 & 708.36 & 437.32 \\
+$P_{avg}$ (mW) & 2.5110 & 2.5401 & 1.8342 \\
+$P_{clk}$ (mW) & 0.1634 & 0.1636 & 0.1453 \\
+$I_{peak}$ (mA) & 37.07 & 37.03 & 35.00 \\
+PDP (fJ) & 1388.0 & 1799.3 & 802.1 \\
+EDP (fJ$\cdot$ps) & 7.672e+05 & 1.275e+06 & 3.508e+05 \\
+$\Delta$EDP vs.\ base & -- & 66.13\,\% & -54.28\,\% \\
+\midrule
+$\Delta t_{pd}$ & -- & 28.15\,\% & -- \\
+$\Delta P_{avg}$ & -- & 1.16\,\% & -26.95\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Because the delay enters the EDP squared, the 28.15\,\% delay
+penalty dominates the 1.16\,\% power penalty, and the SIMD adder
+in 8-bit mode has a 66.13\,\% higher EDP than the baseline. In
+mode 1 the EDP is lower than the baseline's because each 4-bit half has the
+shorter Part~I critical path and less switching. Reconfigurability therefore
+costs one gate delay on the inter-block carry in 8-bit mode, and pays back in
+mode 1 with two independent additions per cycle at lower energy.
+
+\begin{figure}[!t]
+\centering
+\img[0.95\linewidth]{Part2}{power_post_terminal.png}{3cm}{power terminal (3 runs)}
+\caption{Post-layout power runs (baseline, SIMD mode 0, SIMD mode 1).}
+\label{fig:simd_pow}
+\end{figure}
